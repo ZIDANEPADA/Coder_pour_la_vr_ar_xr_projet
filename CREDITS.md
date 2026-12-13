@@ -9,7 +9,8 @@ les images retouchées ne sont pas des originaux intacts. Les elements architect
 
 ## Ressources externes
 
-Aucun modele 3D, son ou autre ressource externe n'a encore été utilisé.
+Les fichiers OBJ du jalon 2 sont des géométries simples créées pour le projet.
+Ils ne proviennent pas d'une bibliothèque externe.
 
 ## Assistance IA
 

@@ -1,0 +1,614 @@
+[2026-12-11 23:53:42.616] [INF] [default] [NkXrSession.cpp:72 in Create] -> [NKXR] Session creee - systeme : NKXR Simulator
+
+[2026-12-11 23:53:42.617] [INF] [default] [NkGpuPolicy.cpp:112 in ApplyPreContext] -> [NkRHI_GpuPolicy] api=None pref=Default vendor=Any adapterIndex=-1
+
+[2026-12-11 23:53:43.948] [INF] [default] [NkOpenglDevice.cpp:864 in Initialize] -> [NkRHI_GL] Debug callback installe (severity>=2 -> NkLog)
+
+[2026-12-11 23:53:43.948] [INF] [default] [NkOpenglDevice.cpp:891 in Initialize] -> [NkRHI_GL] Initialized (GL 4.6, NVIDIA GeForce 940MX/PCIe/SSE2)
+
+[2026-12-11 23:53:43.948] [INF] [default] [NkDeviceFactory.cpp:131 in CreateForApi] -> [NkDeviceFactory] Device RHI cree: OpenGL | caps non disponibles
+
+[2026-12-11 23:53:43.948] [INF] [default] [main.cpp:209 in nkmain] -> [VR03] API graphique choisie : OpenGL.
+
+[2026-12-11 23:53:43.948] [INF] [default] [NkRendererImpl.cpp:72 in Initialize] -> [NkRendererImpl] Initialize start (api=1)
+
+[2026-12-11 23:53:43.948] [INF] [default] [NkRendererImpl.cpp:92 in Initialize] -> [NkRendererImpl] framesInFlight config=2 -> 3 (profondeur REELLE du device : les rings doivent la suivre, sinon deux frames consecutives partagent un slot)
+
+[2026-12-11 23:53:43.949] [INF] [default] [NkRendererImpl.cpp:114 in Initialize] -> [NkRendererImpl] FPS cap = 0 (0=vsync gere le rythme, env NK_FPS_CAP)
+
+[2026-12-11 23:53:43.949] [INF] [default] [NkRendererImpl.cpp:121 in Initialize] -> [NkRendererImpl]  step 0: InitRHI
+
+[2026-12-11 23:53:43.949] [INF] [default] [NkRendererImpl.cpp:126 in Initialize] -> [NkRendererImpl]  step 1: NkResources::Init
+
+[2026-12-11 23:53:43.949] [INF] [default] [NkResources.cpp:27 in Init] -> [NkResources]   1.a CreateDefaultTextures...
+
+[2026-12-11 23:53:43.949] [INF] [default] [NkResources.cpp:122 in CreateDefaultTextures] -> [NkResources]      White1x1...
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkResources.cpp:124 in CreateDefaultTextures] -> [NkResources]      Black1x1...
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkResources.cpp:126 in CreateDefaultTextures] -> [NkResources]      Normal1x1...
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkResources.cpp:128 in CreateDefaultTextures] -> [NkResources]      Magenta1x1...
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkResources.cpp:130 in CreateDefaultTextures] -> [NkResources]      Gray1x1...
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkResources.cpp:132 in CreateDefaultTextures] -> [NkResources]      defaults done
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkResources.cpp:32 in Init] -> [NkResources]   1.b CreateDefaultSamplers...
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkResources.cpp:37 in Init] -> [NkResources]   1.c CreateStandardLayouts...
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkResources.cpp:44 in Init] -> [NkResources]   1.d Init done
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkRendererImpl.cpp:132 in Initialize] -> [NkRendererImpl]  step 2: NkShaderLibrary::Init
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkRendererImpl.cpp:140 in Initialize] -> [NkRendererImpl]  step 3: NkRenderGraph::ctor
+
+[2026-12-11 23:53:43.950] [INF] [default] [NkRendererImpl.cpp:144 in Initialize] -> [NkRendererImpl]  step 4: NkTextureLibrary::Init
+
+[2026-12-11 23:53:43.951] [INF] [default] [NkRendererImpl.cpp:150 in Initialize] -> [NkRendererImpl]  step 5: NkMeshSystem::Init
+
+[2026-12-11 23:53:43.953] [INF] [default] [NkRendererImpl.cpp:156 in Initialize] -> [NkRendererImpl]  step 6: NkMaterialSystem::Init
+
+[2026-12-11 23:53:43.953] [INF] [default] [NkMaterialCollection.cpp:25 in Init] -> [NkMaterialCollection] Initialized (64 slots max, 1024 bytes UBO, 4 preset slots)
+
+[2026-12-11 23:53:43.953] [INF] [default] [NkMaterialLibrary.cpp:32 in Init] -> [NkMaterialLibrary] Initialized
+
+[2026-12-11 23:53:43.960] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Render2D' vsGlsl=709 fsGlsl=9697 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:43.981] [WRN] [default] [NkShaderIncludeResolver.cpp:180 in ResolveRecursive] -> [NkShaderIncludeResolver] include introuvable : 'Include/NkColor.glsli' (depuis 'C:/Users/Dell/Desktop/AIA4/semestre1/Coder_pour_la_VR_l_XR_et_AR1/Nkentseu/Build/Bin/Debug-Windows/VR03/Resources/NKRenderer/Shaders/Glow2D/VK/glow2d.frag.vk.glsl')
+
+[2026-12-11 23:53:43.982] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Glow2D' vsGlsl=674 fsGlsl=703 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:43.983] [INF] [default] [NkRendererImpl.cpp:196 in Initialize] -> [NkRendererImpl]  step 7: InitShadow
+
+[2026-12-11 23:53:43.995] [INF] [default] [NkRendererImpl.cpp:201 in Initialize] -> [NkRendererImpl]  step 8: InitEnvironment
+
+[2026-12-11 23:53:44.030] [INF] [default] [NkEnvironmentSystem.cpp:173 in TryLoadIBLCache] -> [IBL] Cache charge (hit) : C:/Users/Dell/Desktop/AIA4/semestre1/Coder_pour_la_VR_l_XR_et_AR1/Nkentseu/Build/Bin/Debug-Windows/VR03/cache/ibl/nk_ibl_29c9855a.bin
+
+[2026-12-11 23:53:44.030] [INF] [default] [NkRendererImpl.cpp:206 in Initialize] -> [NkRendererImpl]  step 9: InitRender3D
+
+[2026-12-11 23:53:44.271] [WRN] [default] [NkRender3D.cpp:244 in operator()] -> [NkRender3D] Table LTC absente ou invalide : Resources/NKRenderer/LUT/ltc1.bin (0 octets) - repli point representatif
+
+[2026-12-11 23:53:44.271] [WRN] [default] [NkRender3D.cpp:244 in operator()] -> [NkRender3D] Table LTC absente ou invalide : Resources/NKRenderer/LUT/ltc2.bin (0 octets) - repli point representatif
+
+[2026-12-11 23:53:44.272] [INF] [default] [NkRender3D.cpp:258 in Init] -> [NkRender3D] Tables LTC : ltc1=0 ltc2=0
+
+[2026-12-11 23:53:44.293] [INF] [default] [NkShaderLibrary.cpp:748 in LoadOrCompileVF] -> [NkShaderLibrary] 'PBR' -> variantes OpenGL natives : C:/Users/Dell/Desktop/AIA4/semestre1/Coder_pour_la_VR_l_XR_et_AR1/Nkentseu/Build/Bin/Debug-Windows/VR03/Resources/NKRenderer/Shaders/PBR/GL/pbr.vert.gl.glsl
+
+[2026-12-11 23:53:44.294] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'PBR' vsGlsl=3229 fsGlsl=16209 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.299] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Shadow' vsGlsl=626 fsGlsl=317 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.299] [INF] [default] [NkRender3D.cpp:627 in Init] -> [NkRender3D] Shadow pipeline create: shader_valid=1 pipeline_valid=1
+
+[2026-12-11 23:53:44.300] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'ShadowLinear' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/ShadowLinear/VK/shadowlinear.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/ShadowLinear/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:44.300] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'ShadowLinear' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.300] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:44.301] [INF] [default] [NkRender3D.cpp:640 in Init] -> [NkRender3D] ShadowLinear shader compile: valid=0
+
+[2026-12-11 23:53:44.302] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'ShadowInstanced' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/ShadowInstanced/VK/shadowinstanced.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/ShadowInstanced/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:44.302] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'ShadowInstanced' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.302] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:44.303] [INF] [default] [NkRender3D.cpp:672 in Init] -> [NkRender3D] ShadowInstanced shader compile: valid=0
+
+[2026-12-11 23:53:44.305] [INF] [default] [NkShaderLibrary.cpp:748 in LoadOrCompileVF] -> [NkShaderLibrary] 'Skin' -> variantes OpenGL natives : C:/Users/Dell/Desktop/AIA4/semestre1/Coder_pour_la_VR_l_XR_et_AR1/Nkentseu/Build/Bin/Debug-Windows/VR03/Resources/NKRenderer/Shaders/Skin/GL/skin.vert.gl.glsl
+
+[2026-12-11 23:53:44.306] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Skin' vsGlsl=2065 fsGlsl=3092 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.380] [INF] [default] [NkOpenglDevice.cpp:2019 in CreateShader] -> [NkRHI_GL][ERR] Shader link error:
+Vertex info
+-----------
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+
+
+[2026-12-11 23:53:44.381] [INF] [default] [NkRender3D.cpp:703 in Init] -> [NkRender3D] Skin shader compile: valid=0
+
+[2026-12-11 23:53:44.382] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'Instanced' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/Instanced/VK/instanced.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/Instanced/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:44.382] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Instanced' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.382] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:44.383] [INF] [default] [NkRender3D.cpp:715 in Init] -> [NkRender3D] Instanced shader compile: valid=0
+
+[2026-12-11 23:53:44.385] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Skybox' vsGlsl=214 fsGlsl=1004 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.387] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'InfiniteGrid' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/InfiniteGrid/VK/infinitegrid.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/InfiniteGrid/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:44.387] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'InfiniteGrid' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.388] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:44.388] [INF] [default] [NkRender3D.cpp:732 in Init] -> [NkRender3D] InfiniteGrid shader compile: valid=0
+
+[2026-12-11 23:53:44.389] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'ShadowAlpha' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/ShadowAlpha/VK/shadowalpha.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/ShadowAlpha/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:44.390] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'ShadowAlpha' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.390] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:44.391] [INF] [default] [NkRender3D.cpp:784 in Init] -> [NkRender3D] Init final: ringValid=1 pbrShader.valid=1 (PBR pipeline: lazy create at 1st flush)
+
+[2026-12-11 23:53:44.391] [INF] [default] [NkRender3D.cpp:2197 in SetMaterialCollection] -> [NkRender3D] MaterialCollection UBO bind a set=0 binding=25
+
+[2026-12-11 23:53:44.394] [INF] [default] [NkVoxelAOSystem.cpp:52 in Init] -> [NkVoxelAOSystem] Init OK : 64x32x64 R8 (128 KB)
+
+[2026-12-11 23:53:44.396] [INF] [default] [NkRender3D.cpp:2222 in SetVoxelAO] -> [NkRender3D] VoxelAO texture bind a set=0 binding=27
+
+[2026-12-11 23:53:44.396] [INF] [default] [NkRendererImpl.cpp:236 in Initialize] -> [NkRendererImpl]  step10: InitTextRenderer
+
+[2026-12-11 23:53:44.398] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'ProggyClean' chargee : 13px
+
+[2026-12-11 23:53:44.401] [INF] [default] [NkFontAtlas.cpp:610 in Build] -> [NkFontAtlas] Build():215 glyphes rasterises, atlas 512x512, 37 points non nuls
+
+[2026-12-11 23:53:44.406] [INF] [default] [NkRendererImpl.cpp:246 in Initialize] -> [NkRendererImpl]  step12: InitOverlay
+
+[2026-12-11 23:53:44.406] [INF] [default] [NkRendererImpl.cpp:267 in Initialize] -> [NkRendererImpl]  step16: BuildDefaultRenderGraph
+
+[2026-12-11 23:53:44.409] [INF] [default] [NkRendererImpl.cpp:271 in Initialize] -> [NkRendererImpl] Initialize done
+
+[2026-12-11 23:53:44.409] [INF] [default] [NkRendererImpl.cpp:517 in RebuildRenderGraph] -> [NkRendererImpl] RebuildRenderGraph #1
+
+[2026-12-11 23:53:44.413] [INF] [default] [NkRendererImpl.cpp:72 in Initialize] -> [NkRendererImpl] Initialize start (api=1)
+
+[2026-12-11 23:53:44.413] [INF] [default] [NkRendererImpl.cpp:92 in Initialize] -> [NkRendererImpl] framesInFlight config=2 -> 3 (profondeur REELLE du device : les rings doivent la suivre, sinon deux frames consecutives partagent un slot)
+
+[2026-12-11 23:53:44.413] [INF] [default] [NkRendererImpl.cpp:114 in Initialize] -> [NkRendererImpl] FPS cap = 0 (0=vsync gere le rythme, env NK_FPS_CAP)
+
+[2026-12-11 23:53:44.413] [INF] [default] [NkRendererImpl.cpp:121 in Initialize] -> [NkRendererImpl]  step 0: InitRHI
+
+[2026-12-11 23:53:44.413] [INF] [default] [NkRendererImpl.cpp:126 in Initialize] -> [NkRendererImpl]  step 1: NkResources::Init
+
+[2026-12-11 23:53:44.413] [INF] [default] [NkResources.cpp:27 in Init] -> [NkResources]   1.a CreateDefaultTextures...
+
+[2026-12-11 23:53:44.414] [INF] [default] [NkResources.cpp:122 in CreateDefaultTextures] -> [NkResources]      White1x1...
+
+[2026-12-11 23:53:44.414] [INF] [default] [NkResources.cpp:124 in CreateDefaultTextures] -> [NkResources]      Black1x1...
+
+[2026-12-11 23:53:44.414] [INF] [default] [NkResources.cpp:126 in CreateDefaultTextures] -> [NkResources]      Normal1x1...
+
+[2026-12-11 23:53:44.414] [INF] [default] [NkResources.cpp:128 in CreateDefaultTextures] -> [NkResources]      Magenta1x1...
+
+[2026-12-11 23:53:44.414] [INF] [default] [NkResources.cpp:130 in CreateDefaultTextures] -> [NkResources]      Gray1x1...
+
+[2026-12-11 23:53:44.415] [INF] [default] [NkResources.cpp:132 in CreateDefaultTextures] -> [NkResources]      defaults done
+
+[2026-12-11 23:53:44.415] [INF] [default] [NkResources.cpp:32 in Init] -> [NkResources]   1.b CreateDefaultSamplers...
+
+[2026-12-11 23:53:44.415] [INF] [default] [NkResources.cpp:37 in Init] -> [NkResources]   1.c CreateStandardLayouts...
+
+[2026-12-11 23:53:44.415] [INF] [default] [NkResources.cpp:44 in Init] -> [NkResources]   1.d Init done
+
+[2026-12-11 23:53:44.415] [INF] [default] [NkRendererImpl.cpp:132 in Initialize] -> [NkRendererImpl]  step 2: NkShaderLibrary::Init
+
+[2026-12-11 23:53:44.415] [INF] [default] [NkRendererImpl.cpp:140 in Initialize] -> [NkRendererImpl]  step 3: NkRenderGraph::ctor
+
+[2026-12-11 23:53:44.415] [INF] [default] [NkRendererImpl.cpp:144 in Initialize] -> [NkRendererImpl]  step 4: NkTextureLibrary::Init
+
+[2026-12-11 23:53:44.416] [INF] [default] [NkRendererImpl.cpp:150 in Initialize] -> [NkRendererImpl]  step 5: NkMeshSystem::Init
+
+[2026-12-11 23:53:44.418] [INF] [default] [NkRendererImpl.cpp:156 in Initialize] -> [NkRendererImpl]  step 6: NkMaterialSystem::Init
+
+[2026-12-11 23:53:44.419] [INF] [default] [NkMaterialCollection.cpp:25 in Init] -> [NkMaterialCollection] Initialized (64 slots max, 1024 bytes UBO, 4 preset slots)
+
+[2026-12-11 23:53:44.419] [INF] [default] [NkMaterialLibrary.cpp:32 in Init] -> [NkMaterialLibrary] Initialized
+
+[2026-12-11 23:53:44.419] [INF] [default] [NkRendererImpl.cpp:196 in Initialize] -> [NkRendererImpl]  step 7: InitShadow
+
+[2026-12-11 23:53:44.430] [INF] [default] [NkRendererImpl.cpp:201 in Initialize] -> [NkRendererImpl]  step 8: InitEnvironment
+
+[2026-12-11 23:53:44.464] [INF] [default] [NkEnvironmentSystem.cpp:173 in TryLoadIBLCache] -> [IBL] Cache charge (hit) : C:/Users/Dell/Desktop/AIA4/semestre1/Coder_pour_la_VR_l_XR_et_AR1/Nkentseu/Build/Bin/Debug-Windows/VR03/cache/ibl/nk_ibl_29c9855a.bin
+
+[2026-12-11 23:53:44.465] [INF] [default] [NkRendererImpl.cpp:206 in Initialize] -> [NkRendererImpl]  step 9: InitRender3D
+
+[2026-12-11 23:53:44.808] [WRN] [default] [NkRender3D.cpp:244 in operator()] -> [NkRender3D] Table LTC absente ou invalide : Resources/NKRenderer/LUT/ltc1.bin (0 octets) - repli point representatif
+
+[2026-12-11 23:53:44.808] [WRN] [default] [NkRender3D.cpp:244 in operator()] -> [NkRender3D] Table LTC absente ou invalide : Resources/NKRenderer/LUT/ltc2.bin (0 octets) - repli point representatif
+
+[2026-12-11 23:53:44.809] [INF] [default] [NkRender3D.cpp:258 in Init] -> [NkRender3D] Tables LTC : ltc1=0 ltc2=0
+
+[2026-12-11 23:53:44.837] [INF] [default] [NkShaderLibrary.cpp:748 in LoadOrCompileVF] -> [NkShaderLibrary] 'PBR' -> variantes OpenGL natives : C:/Users/Dell/Desktop/AIA4/semestre1/Coder_pour_la_VR_l_XR_et_AR1/Nkentseu/Build/Bin/Debug-Windows/VR03/Resources/NKRenderer/Shaders/PBR/GL/pbr.vert.gl.glsl
+
+[2026-12-11 23:53:44.838] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'PBR' vsGlsl=3229 fsGlsl=16209 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.843] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Shadow' vsGlsl=626 fsGlsl=317 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.844] [INF] [default] [NkRender3D.cpp:627 in Init] -> [NkRender3D] Shadow pipeline create: shader_valid=1 pipeline_valid=1
+
+[2026-12-11 23:53:44.845] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'ShadowLinear' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/ShadowLinear/VK/shadowlinear.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/ShadowLinear/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:44.845] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'ShadowLinear' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.845] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:44.846] [INF] [default] [NkRender3D.cpp:640 in Init] -> [NkRender3D] ShadowLinear shader compile: valid=0
+
+[2026-12-11 23:53:44.847] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'ShadowInstanced' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/ShadowInstanced/VK/shadowinstanced.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/ShadowInstanced/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:44.847] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'ShadowInstanced' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.847] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:44.848] [INF] [default] [NkRender3D.cpp:672 in Init] -> [NkRender3D] ShadowInstanced shader compile: valid=0
+
+[2026-12-11 23:53:44.850] [INF] [default] [NkShaderLibrary.cpp:748 in LoadOrCompileVF] -> [NkShaderLibrary] 'Skin' -> variantes OpenGL natives : C:/Users/Dell/Desktop/AIA4/semestre1/Coder_pour_la_VR_l_XR_et_AR1/Nkentseu/Build/Bin/Debug-Windows/VR03/Resources/NKRenderer/Shaders/Skin/GL/skin.vert.gl.glsl
+
+[2026-12-11 23:53:44.851] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Skin' vsGlsl=2065 fsGlsl=3092 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.894] [INF] [default] [NkOpenglDevice.cpp:2019 in CreateShader] -> [NkRHI_GL][ERR] Shader link error:
+Vertex info
+-----------
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+
+
+[2026-12-11 23:53:44.895] [INF] [default] [NkRender3D.cpp:703 in Init] -> [NkRender3D] Skin shader compile: valid=0
+
+[2026-12-11 23:53:44.896] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'Instanced' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/Instanced/VK/instanced.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/Instanced/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:44.896] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Instanced' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.896] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:44.897] [INF] [default] [NkRender3D.cpp:715 in Init] -> [NkRender3D] Instanced shader compile: valid=0
+
+[2026-12-11 23:53:44.899] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Skybox' vsGlsl=214 fsGlsl=1004 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.901] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'InfiniteGrid' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/InfiniteGrid/VK/infinitegrid.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/InfiniteGrid/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:44.901] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'InfiniteGrid' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.902] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:44.902] [INF] [default] [NkRender3D.cpp:732 in Init] -> [NkRender3D] InfiniteGrid shader compile: valid=0
+
+[2026-12-11 23:53:44.903] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'ShadowAlpha' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/ShadowAlpha/VK/shadowalpha.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/ShadowAlpha/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:44.904] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'ShadowAlpha' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:44.904] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:44.904] [INF] [default] [NkRender3D.cpp:784 in Init] -> [NkRender3D] Init final: ringValid=1 pbrShader.valid=1 (PBR pipeline: lazy create at 1st flush)
+
+[2026-12-11 23:53:44.904] [INF] [default] [NkRender3D.cpp:2197 in SetMaterialCollection] -> [NkRender3D] MaterialCollection UBO bind a set=0 binding=25
+
+[2026-12-11 23:53:44.907] [INF] [default] [NkVoxelAOSystem.cpp:52 in Init] -> [NkVoxelAOSystem] Init OK : 64x32x64 R8 (128 KB)
+
+[2026-12-11 23:53:44.909] [INF] [default] [NkRender3D.cpp:2222 in SetVoxelAO] -> [NkRender3D] VoxelAO texture bind a set=0 binding=27
+
+[2026-12-11 23:53:44.909] [INF] [default] [NkRendererImpl.cpp:267 in Initialize] -> [NkRendererImpl]  step16: BuildDefaultRenderGraph
+
+[2026-12-11 23:53:44.910] [INF] [default] [NkRendererImpl.cpp:271 in Initialize] -> [NkRendererImpl] Initialize done
+
+[2026-12-11 23:53:44.912] [INF] [default] [NkRendererImpl.cpp:517 in RebuildRenderGraph] -> [NkRendererImpl] RebuildRenderGraph #2
+
+[2026-12-11 23:53:44.913] [INF] [default] [NkRendererImpl.cpp:517 in RebuildRenderGraph] -> [NkRendererImpl] RebuildRenderGraph #3
+
+[2026-12-11 23:53:44.914] [INF] [default] [NkRendererImpl.cpp:517 in RebuildRenderGraph] -> [NkRendererImpl] RebuildRenderGraph #4
+
+[2026-12-11 23:53:44.916] [INF] [default] [NkRendererImpl.cpp:72 in Initialize] -> [NkRendererImpl] Initialize start (api=1)
+
+[2026-12-11 23:53:44.916] [INF] [default] [NkRendererImpl.cpp:92 in Initialize] -> [NkRendererImpl] framesInFlight config=2 -> 3 (profondeur REELLE du device : les rings doivent la suivre, sinon deux frames consecutives partagent un slot)
+
+[2026-12-11 23:53:44.916] [INF] [default] [NkRendererImpl.cpp:114 in Initialize] -> [NkRendererImpl] FPS cap = 0 (0=vsync gere le rythme, env NK_FPS_CAP)
+
+[2026-12-11 23:53:44.917] [INF] [default] [NkRendererImpl.cpp:121 in Initialize] -> [NkRendererImpl]  step 0: InitRHI
+
+[2026-12-11 23:53:44.917] [INF] [default] [NkRendererImpl.cpp:126 in Initialize] -> [NkRendererImpl]  step 1: NkResources::Init
+
+[2026-12-11 23:53:44.917] [INF] [default] [NkResources.cpp:27 in Init] -> [NkResources]   1.a CreateDefaultTextures...
+
+[2026-12-11 23:53:44.917] [INF] [default] [NkResources.cpp:122 in CreateDefaultTextures] -> [NkResources]      White1x1...
+
+[2026-12-11 23:53:44.917] [INF] [default] [NkResources.cpp:124 in CreateDefaultTextures] -> [NkResources]      Black1x1...
+
+[2026-12-11 23:53:44.917] [INF] [default] [NkResources.cpp:126 in CreateDefaultTextures] -> [NkResources]      Normal1x1...
+
+[2026-12-11 23:53:44.918] [INF] [default] [NkResources.cpp:128 in CreateDefaultTextures] -> [NkResources]      Magenta1x1...
+
+[2026-12-11 23:53:44.918] [INF] [default] [NkResources.cpp:130 in CreateDefaultTextures] -> [NkResources]      Gray1x1...
+
+[2026-12-11 23:53:44.918] [INF] [default] [NkResources.cpp:132 in CreateDefaultTextures] -> [NkResources]      defaults done
+
+[2026-12-11 23:53:44.918] [INF] [default] [NkResources.cpp:32 in Init] -> [NkResources]   1.b CreateDefaultSamplers...
+
+[2026-12-11 23:53:44.918] [INF] [default] [NkResources.cpp:37 in Init] -> [NkResources]   1.c CreateStandardLayouts...
+
+[2026-12-11 23:53:44.918] [INF] [default] [NkResources.cpp:44 in Init] -> [NkResources]   1.d Init done
+
+[2026-12-11 23:53:44.918] [INF] [default] [NkRendererImpl.cpp:132 in Initialize] -> [NkRendererImpl]  step 2: NkShaderLibrary::Init
+
+[2026-12-11 23:53:44.919] [INF] [default] [NkRendererImpl.cpp:140 in Initialize] -> [NkRendererImpl]  step 3: NkRenderGraph::ctor
+
+[2026-12-11 23:53:44.919] [INF] [default] [NkRendererImpl.cpp:144 in Initialize] -> [NkRendererImpl]  step 4: NkTextureLibrary::Init
+
+[2026-12-11 23:53:44.919] [INF] [default] [NkRendererImpl.cpp:150 in Initialize] -> [NkRendererImpl]  step 5: NkMeshSystem::Init
+
+[2026-12-11 23:53:44.921] [INF] [default] [NkRendererImpl.cpp:156 in Initialize] -> [NkRendererImpl]  step 6: NkMaterialSystem::Init
+
+[2026-12-11 23:53:44.922] [INF] [default] [NkMaterialCollection.cpp:25 in Init] -> [NkMaterialCollection] Initialized (64 slots max, 1024 bytes UBO, 4 preset slots)
+
+[2026-12-11 23:53:44.922] [INF] [default] [NkMaterialLibrary.cpp:32 in Init] -> [NkMaterialLibrary] Initialized
+
+[2026-12-11 23:53:44.922] [INF] [default] [NkRendererImpl.cpp:196 in Initialize] -> [NkRendererImpl]  step 7: InitShadow
+
+[2026-12-11 23:53:44.934] [INF] [default] [NkRendererImpl.cpp:201 in Initialize] -> [NkRendererImpl]  step 8: InitEnvironment
+
+[2026-12-11 23:53:44.956] [INF] [default] [NkEnvironmentSystem.cpp:173 in TryLoadIBLCache] -> [IBL] Cache charge (hit) : C:/Users/Dell/Desktop/AIA4/semestre1/Coder_pour_la_VR_l_XR_et_AR1/Nkentseu/Build/Bin/Debug-Windows/VR03/cache/ibl/nk_ibl_29c9855a.bin
+
+[2026-12-11 23:53:44.957] [INF] [default] [NkRendererImpl.cpp:206 in Initialize] -> [NkRendererImpl]  step 9: InitRender3D
+
+[2026-12-11 23:53:45.195] [WRN] [default] [NkRender3D.cpp:244 in operator()] -> [NkRender3D] Table LTC absente ou invalide : Resources/NKRenderer/LUT/ltc1.bin (0 octets) - repli point representatif
+
+[2026-12-11 23:53:45.195] [WRN] [default] [NkRender3D.cpp:244 in operator()] -> [NkRender3D] Table LTC absente ou invalide : Resources/NKRenderer/LUT/ltc2.bin (0 octets) - repli point representatif
+
+[2026-12-11 23:53:45.195] [INF] [default] [NkRender3D.cpp:258 in Init] -> [NkRender3D] Tables LTC : ltc1=0 ltc2=0
+
+[2026-12-11 23:53:45.212] [INF] [default] [NkShaderLibrary.cpp:748 in LoadOrCompileVF] -> [NkShaderLibrary] 'PBR' -> variantes OpenGL natives : C:/Users/Dell/Desktop/AIA4/semestre1/Coder_pour_la_VR_l_XR_et_AR1/Nkentseu/Build/Bin/Debug-Windows/VR03/Resources/NKRenderer/Shaders/PBR/GL/pbr.vert.gl.glsl
+
+[2026-12-11 23:53:45.212] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'PBR' vsGlsl=3229 fsGlsl=16209 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.216] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Shadow' vsGlsl=626 fsGlsl=317 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.217] [INF] [default] [NkRender3D.cpp:627 in Init] -> [NkRender3D] Shadow pipeline create: shader_valid=1 pipeline_valid=1
+
+[2026-12-11 23:53:45.218] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'ShadowLinear' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/ShadowLinear/VK/shadowlinear.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/ShadowLinear/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:45.218] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'ShadowLinear' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.218] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:45.219] [INF] [default] [NkRender3D.cpp:640 in Init] -> [NkRender3D] ShadowLinear shader compile: valid=0
+
+[2026-12-11 23:53:45.220] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'ShadowInstanced' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/ShadowInstanced/VK/shadowinstanced.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/ShadowInstanced/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:45.220] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'ShadowInstanced' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.221] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:45.221] [INF] [default] [NkRender3D.cpp:672 in Init] -> [NkRender3D] ShadowInstanced shader compile: valid=0
+
+[2026-12-11 23:53:45.223] [INF] [default] [NkShaderLibrary.cpp:748 in LoadOrCompileVF] -> [NkShaderLibrary] 'Skin' -> variantes OpenGL natives : C:/Users/Dell/Desktop/AIA4/semestre1/Coder_pour_la_VR_l_XR_et_AR1/Nkentseu/Build/Bin/Debug-Windows/VR03/Resources/NKRenderer/Shaders/Skin/GL/skin.vert.gl.glsl
+
+[2026-12-11 23:53:45.225] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Skin' vsGlsl=2065 fsGlsl=3092 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.252] [INF] [default] [NkOpenglDevice.cpp:2019 in CreateShader] -> [NkRHI_GL][ERR] Shader link error:
+Vertex info
+-----------
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+error: struct fields mismatch between shaders for uniform (named CameraUBO)
+
+
+[2026-12-11 23:53:45.252] [INF] [default] [NkRender3D.cpp:703 in Init] -> [NkRender3D] Skin shader compile: valid=0
+
+[2026-12-11 23:53:45.253] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'Instanced' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/Instanced/VK/instanced.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/Instanced/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:45.254] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Instanced' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.254] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:45.254] [INF] [default] [NkRender3D.cpp:715 in Init] -> [NkRender3D] Instanced shader compile: valid=0
+
+[2026-12-11 23:53:45.257] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'Skybox' vsGlsl=214 fsGlsl=1004 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.258] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'InfiniteGrid' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/InfiniteGrid/VK/infinitegrid.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/InfiniteGrid/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:45.259] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'InfiniteGrid' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.259] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:45.259] [INF] [default] [NkRender3D.cpp:732 in Init] -> [NkRender3D] InfiniteGrid shader compile: valid=0
+
+[2026-12-11 23:53:45.260] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'ShadowAlpha' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/ShadowAlpha/VK/shadowalpha.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/ShadowAlpha/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:45.261] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'ShadowAlpha' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.261] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:45.261] [INF] [default] [NkRender3D.cpp:784 in Init] -> [NkRender3D] Init final: ringValid=1 pbrShader.valid=1 (PBR pipeline: lazy create at 1st flush)
+
+[2026-12-11 23:53:45.261] [INF] [default] [NkRender3D.cpp:2197 in SetMaterialCollection] -> [NkRender3D] MaterialCollection UBO bind a set=0 binding=25
+
+[2026-12-11 23:53:45.264] [INF] [default] [NkVoxelAOSystem.cpp:52 in Init] -> [NkVoxelAOSystem] Init OK : 64x32x64 R8 (128 KB)
+
+[2026-12-11 23:53:45.265] [INF] [default] [NkRender3D.cpp:2222 in SetVoxelAO] -> [NkRender3D] VoxelAO texture bind a set=0 binding=27
+
+[2026-12-11 23:53:45.265] [INF] [default] [NkRendererImpl.cpp:267 in Initialize] -> [NkRendererImpl]  step16: BuildDefaultRenderGraph
+
+[2026-12-11 23:53:45.266] [INF] [default] [NkRendererImpl.cpp:271 in Initialize] -> [NkRendererImpl] Initialize done
+
+[2026-12-11 23:53:45.267] [INF] [default] [NkRendererImpl.cpp:517 in RebuildRenderGraph] -> [NkRendererImpl] RebuildRenderGraph #5
+
+[2026-12-11 23:53:45.268] [INF] [default] [NkRendererImpl.cpp:517 in RebuildRenderGraph] -> [NkRendererImpl] RebuildRenderGraph #6
+
+[2026-12-11 23:53:45.269] [INF] [default] [NkRendererImpl.cpp:517 in RebuildRenderGraph] -> [NkRendererImpl] RebuildRenderGraph #7
+
+[2026-12-11 23:53:45.269] [INF] [default] [: in ] -> [NkOBJLoader] OK 'assets/objects/bed.obj' : 8 verts, 36 indices, 1 sous-meshes, 0 materiaux, 0 images
+[2026-12-11 23:53:45.270] [INF] [default] [RoomObjects.cpp:22 in ImportObject] -> [VR03] Objet charge depuis assets/objects/bed.obj.
+
+[2026-12-11 23:53:45.271] [INF] [default] [: in ] -> [NkOBJLoader] OK 'assets/objects/wardrobe.obj' : 8 verts, 36 indices, 1 sous-meshes, 0 materiaux, 0 images
+[2026-12-11 23:53:45.272] [INF] [default] [RoomObjects.cpp:22 in ImportObject] -> [VR03] Objet charge depuis assets/objects/wardrobe.obj.
+
+[2026-12-11 23:53:45.272] [INF] [default] [: in ] -> [NkOBJLoader] OK 'assets/objects/wardrobe.obj' : 8 verts, 36 indices, 1 sous-meshes, 0 materiaux, 0 images
+[2026-12-11 23:53:45.272] [INF] [default] [RoomObjects.cpp:22 in ImportObject] -> [VR03] Objet charge depuis assets/objects/wardrobe.obj.
+
+[2026-12-11 23:53:45.273] [INF] [default] [: in ] -> [NkOBJLoader] OK 'assets/objects/desk.obj' : 8 verts, 36 indices, 1 sous-meshes, 0 materiaux, 0 images
+[2026-12-11 23:53:45.273] [INF] [default] [RoomObjects.cpp:22 in ImportObject] -> [VR03] Objet charge depuis assets/objects/desk.obj.
+
+[2026-12-11 23:53:45.273] [INF] [default] [: in ] -> [NkOBJLoader] OK 'assets/objects/chair.obj' : 8 verts, 36 indices, 1 sous-meshes, 0 materiaux, 0 images
+[2026-12-11 23:53:45.273] [INF] [default] [RoomObjects.cpp:22 in ImportObject] -> [VR03] Objet charge depuis assets/objects/chair.obj.
+
+[2026-12-11 23:53:45.274] [INF] [default] [: in ] -> [NkOBJLoader] OK 'assets/objects/suitcase.obj' : 8 verts, 36 indices, 1 sous-meshes, 0 materiaux, 0 images
+[2026-12-11 23:53:45.274] [INF] [default] [RoomObjects.cpp:22 in ImportObject] -> [VR03] Objet charge depuis assets/objects/suitcase.obj.
+
+[2026-12-11 23:53:45.274] [INF] [default] [: in ] -> [NkOBJLoader] OK 'assets/objects/lamp.obj' : 8 verts, 36 indices, 1 sous-meshes, 0 materiaux, 0 images
+[2026-12-11 23:53:45.275] [INF] [default] [RoomObjects.cpp:22 in ImportObject] -> [VR03] Objet charge depuis assets/objects/lamp.obj.
+
+[2026-12-11 23:53:45.286] [INF] [default] [NkRenderGraph.cpp:453 in Execute] -> [NkRenderGraph] Execute frame=1 : passes=5 swap=1920x1080
+
+[2026-12-11 23:53:45.286] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'Shadows' enabled=true hasExecute=true colors=0 hasDepth=false
+
+[2026-12-11 23:53:45.287] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'Geometry' enabled=true hasExecute=true colors=1 hasDepth=true
+
+[2026-12-11 23:53:45.288] [INF] [default] [NkRender3D.cpp:863 in EnsurePBRPipeline] -> [NkRender3D] PBR pipeline (lazy) create: shader_valid=1 pipeline_valid=1 rp.id=0
+
+[2026-12-11 23:53:45.288] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'SelectionMask' enabled=true hasExecute=true colors=1 hasDepth=false
+
+[2026-12-11 23:53:45.289] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'Overlay3D' enabled=true hasExecute=true colors=1 hasDepth=true
+
+[2026-12-11 23:53:45.289] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'SelectionOutline' enabled=true hasExecute=true colors=1 hasDepth=false
+
+[2026-12-11 23:53:45.291] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'SelOutline' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/SelOutline/VK/seloutline.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/SelOutline/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:45.291] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'SelOutline' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.291] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:45.292] [INF] [default] [NkRenderGraph.cpp:453 in Execute] -> [NkRenderGraph] Execute frame=2 : passes=5 swap=1920x1080
+
+[2026-12-11 23:53:45.292] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'Shadows' enabled=true hasExecute=true colors=0 hasDepth=false
+
+[2026-12-11 23:53:45.292] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'Geometry' enabled=true hasExecute=true colors=1 hasDepth=true
+
+[2026-12-11 23:53:45.294] [INF] [default] [NkRender3D.cpp:863 in EnsurePBRPipeline] -> [NkRender3D] PBR pipeline (lazy) create: shader_valid=1 pipeline_valid=1 rp.id=0
+
+[2026-12-11 23:53:45.294] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'SelectionMask' enabled=true hasExecute=true colors=1 hasDepth=false
+
+[2026-12-11 23:53:45.295] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'Overlay3D' enabled=true hasExecute=true colors=1 hasDepth=true
+
+[2026-12-11 23:53:45.295] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'SelectionOutline' enabled=true hasExecute=true colors=1 hasDepth=false
+
+[2026-12-11 23:53:45.296] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'SelOutline' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/SelOutline/VK/seloutline.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/SelOutline/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:45.296] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'SelOutline' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.297] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:45.297] [INF] [default] [NkRenderGraph.cpp:453 in Execute] -> [NkRenderGraph] Execute frame=3 : passes=6 swap=1920x1080
+
+[2026-12-11 23:53:45.297] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'Shadows' enabled=true hasExecute=true colors=0 hasDepth=false
+
+[2026-12-11 23:53:45.298] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'Geometry' enabled=true hasExecute=true colors=1 hasDepth=true
+
+[2026-12-11 23:53:45.298] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'SelectionMask' enabled=true hasExecute=true colors=1 hasDepth=false
+
+[2026-12-11 23:53:45.299] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'Overlay3D' enabled=true hasExecute=true colors=1 hasDepth=true
+
+[2026-12-11 23:53:45.299] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'SelectionOutline' enabled=true hasExecute=true colors=1 hasDepth=false
+
+[2026-12-11 23:53:45.300] [ERR] [default] [NkShaderLibrary.cpp:836 in LoadOrCompileVF] -> [NkShaderLibrary] 'SelOutline' INTROUVABLE -- ce n'est PAS un shader invalide, c'est un FICHIER ABSENT, et aucune source embarquee ne le remplace.
+    cherche (1) Resources/NKRenderer/Shaders/SelOutline/VK/seloutline.vert.vk.glsl   [relatif au repertoire courant]
+    cherche (2) <dossier de l'executable>/Resources/NKRenderer/Shaders/SelOutline/VK/
+    -> lancer depuis un repertoire d'ou 'Resources/NKRenderer/Shaders' est visible, ou deployer ce dossier a cote du binaire.
+
+[2026-12-11 23:53:45.300] [INF] [default] [NkShaderLibrary.cpp:537 in CompileVF] -> [CompileVF] 'SelOutline' vsGlsl=0 fsGlsl=0 hlsl(vs=0,fs=0)
+
+[2026-12-11 23:53:45.301] [INF] [default] [NkOpenglDevice.cpp:2008 in CreateShader] -> [NkRHI_GL][ERR] GL shader: no GLSL stage provided
+
+[2026-12-11 23:53:45.301] [INF] [default] [NkRenderGraph.cpp:489 in Execute] -> [NkRenderGraph]   pass 'Overlay2D' enabled=true hasExecute=true colors=1 hasDepth=false
+
+[2026-12-11 23:53:51.685] [INF] [default] [main.cpp:685 in nkmain] -> [VR03] Mesure CPU frame (300 images apres chauffe) : moyenne 15.393 ms, min 12.406 ms, max 32.661 ms.
+
+[2026-12-11 23:53:56.900] [INF] [default] [main.cpp:685 in nkmain] -> [VR03] Mesure CPU frame (300 images apres chauffe) : moyenne 15.987 ms, min 13.010 ms, max 32.611 ms.
+
+[2026-12-11 23:54:02.181] [INF] [default] [main.cpp:685 in nkmain] -> [VR03] Mesure CPU frame (300 images apres chauffe) : moyenne 16.247 ms, min 12.362 ms, max 33.734 ms.
+
+[2026-12-11 23:54:07.346] [INF] [default] [main.cpp:685 in nkmain] -> [VR03] Mesure CPU frame (300 images apres chauffe) : moyenne 16.129 ms, min 13.034 ms, max 32.845 ms.
+
+[2026-12-11 23:54:12.378] [INF] [default] [main.cpp:670 in nkmain] -> [VR03] Campagne automatisee 23P028 terminee : 1500 images.
+
+[2026-12-11 23:54:12.378] [INF] [default] [main.cpp:685 in nkmain] -> [VR03] Mesure CPU frame (300 images apres chauffe) : moyenne 15.526 ms, min 13.407 ms, max 30.986 ms.
+
+[2026-12-11 23:54:12.386] [INF] [default] [main.cpp:706 in nkmain] -> [VR03] CSV de campagne enregistre : mesures/23P028.csv.
+
+[2026-12-11 23:54:12.410] [INF] [default] [NkMaterialLibrary.cpp:44 in Shutdown] -> [NkMaterialLibrary] Shutdown
+
+[2026-12-11 23:54:12.427] [INF] [default] [NkMaterialLibrary.cpp:44 in Shutdown] -> [NkMaterialLibrary] Shutdown
+
+[2026-12-11 23:54:12.447] [INF] [default] [NkMaterialLibrary.cpp:44 in Shutdown] -> [NkMaterialLibrary] Shutdown
+
+[2026-12-11 23:54:12.460] [INF] [default] [NkOpenglDevice.cpp:992 in Shutdown] -> [NkRHI_GL] Shutdown
+

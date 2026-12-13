@@ -40,7 +40,7 @@ journal brut comme preuve.
   - moyenne 16,214 ms / min 14,219 ms / max 32,713 ms ;
   - moyenne 15,491 ms / min 14,464 ms / max 16,313 ms ;
   - moyenne 15,870 ms / min 13,810 ms / max 17,651 ms.
-- Moyenne globale des cinq moyennes : 16,3044 ms, soit environ 61,33 FPS CPU
+- Moyenne globale des cinq moyennes : 16,1044 ms, soit environ 62,09 FPS CPU
   seulement si le temps enregistré représente directement une frame complète.
   La valeur officielle reste exprimée en ms; aucune cadence GPU n'est déclarée.
 - Une capture réelle de la fenêtre a été obtenue. Elle montre une fenêtre
@@ -56,3 +56,28 @@ journal brut comme preuve.
 |---|---:|---|---|---|---|
 | MVOGO NGONO JULIETTE PAGNOLE (23P028) | 16,962/12,953/33,303; 15,985/14,693/17,223; 16,214/14,219/32,713; 15,491/14,464/16,313; 15,870/13,810/17,651 ms | DELL / i7-7820HQ / NVIDIA 940MX / 15,88 Go / Windows 11 10.0.22621 | VR03 Debug/Windows, OpenGL, lots de 300 images après 60 de chauffe | Temps CPU compositeur vers soumission XR | 5 décembre 2026 |
 | NGUELA PADA WILFRAND ZIDANE (23P023) | Mesure bloquée | iPhone; Nkentseu incompatible | Autre machine autorisée ou méthode alternative pédagogique requise | Non effectuée | En attente |
+
+## Validation technique automatisée — non personnelle
+
+Une exécution technique du binaire final a été effectuée le 11 décembre 2026
+pour vérifier le démarrage et conserver des mesures brutes. 
+
+- Machine : DELL Windows 11, i7-7820HQ, NVIDIA GeForce 940MX, OpenGL.
+- 60 images de chauffe, puis quatre lots de 300 images.
+- Moyennes observées : 15,959 ms ; 15,572 ms ; 15,664 ms ; 15,585 ms.
+- Ces lots sont conservés comme preuve technique de stabilité, pas comme
+  série personnelle de membre.
+
+## Fichiers de campagne brute
+
+Deux fichiers de campagne brute existent dans `mesures/` :
+`23P028.csv` et `23P023.csv` (1500 images de mesure + une ligne `SUMMARY`).
+Ils proviennent de l'exécution technique automatisée (variables
+`VR03_CAMPAIGN_MEMBER` / `VR03_CAMPAIGN_ID`), et non d'une participation
+personnelle ; l'opérateur est enregistré comme `not-personally-confirmed`.
+La ligne `SUMMARY` dupliquée du fichier `mesures/23P023.csv` a été retirée
+dans cette reprise. Le fichier conserve désormais une seule ligne `SUMMARY`
+et les valeurs brutes restent inchangées. Aucune moyenne de membre ne remplace
+ces données.
+
+

@@ -12,25 +12,25 @@ with project("VR03"):
     staticruntime()
     ldflags(["-static"])
     location(".")
-    files(["src/main.cpp", "src/piece/RoomScene.cpp"])
+    files([
+        "src/main.cpp",
+        "src/piece/RoomScene.cpp",
+        "src/piece/RoomObjects.cpp",
+        "src/interaction/VRInteraction.cpp",
+        "src/locomotion/ComfortLocomotion.cpp",
+    ])
 
-    nkentseudependson(
-        [
-            "NKXR", "NKRenderer", "NKRHI", "NKSL", "NKGLSlang", "NKSPIRVCross",
-            "NKSerialization", "NKReflection", "NKFileSystem", "NKFont", "NKImage",
-            "NKGlad", "NKEvent", "NKWindow", "NKMath", "NKTime", "NKLogger",
-            "NKStream", "NKContainers", "NKMemory", "NKCore", "NKPlatform",
-            "NKThreading",
-        ],
-        extra_includes=["src"],
-    )
+    user3d(extra_includes=["src"])
 
     objdir("%{wks.location}/Build/Obj/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
     targetdir("%{wks.location}/Build/Bin/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+    postbuild([
+        "python scripts/copy_interaction_assets.py \"%{prj.targetdir}\"",
+    ])
 
     with filter("system:Windows && !options:windows-runtime=uwp && !system:XboxSeries && !system:XboxOne"):
         windowedapp()
-        usetoolchain(TC_WINDOWS)
+        usetoolchain("llvm-mingw")
         defines(["WIN32_LEAN_AND_MEAN", "_UNICODE", "UNICODE"])
         links([
             "user32", "gdi32", "opengl32", "dwmapi", "shell32", "advapi32",

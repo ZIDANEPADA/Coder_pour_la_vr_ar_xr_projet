@@ -3,7 +3,6 @@
 #include "NKWindow/Core/NkWindowConfig.h"
 #include "NKTime/NkTime.h"
 #include "NKLogger/NkLog.h"
-#include "NKLogger/NkLog.h"
 #include "NKEvent/NkWindowEvent.h"
 #include "NKEvent/NkKeyboardEvent.h"
 #include "NKEvent/NkEventDispatcher.h"
@@ -20,6 +19,13 @@
 #include "NKRenderer/Tools/Overlay/NkOverlayRenderer.h"
 #include "NKXR/NKXR.h"
 #include "piece/RoomScene.h"
+#include "piece/RoomObjects.h"
+#include "interaction/VRInteraction.h"
+#include "locomotion/ComfortLocomotion.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cstdint>
+#include <cmath>
 
 using namespace nkentseu;
 using namespace nkentseu::renderer;
@@ -31,6 +37,65 @@ static void ConfigureAppData(NkAppData &data) {
 NK_REGISTER_ENTRY_APPDATA_UPDATER(ConfigureAppData)
 
 namespace {
+
+static float32 MedianFrameMilliseconds(const uint64 *values, uint32 count) {
+	if (count == 0u) {
+		return 0.f;
+	}
+	float64 milliseconds[1500];
+	for (uint32 i = 0u; i < count; ++i) {
+		milliseconds[i] = float64(values[i]) / 1000000.0;
+	}
+	for (uint32 i = 0u; i + 1u < count; ++i) {
+		for (uint32 j = i + 1u; j < count; ++j) {
+			if (milliseconds[j] < milliseconds[i]) {
+				const float64 temporary = milliseconds[i];
+				milliseconds[i] = milliseconds[j];
+				milliseconds[j] = temporary;
+			}
+		}
+	}
+	const uint32 middle = count / 2u;
+	if (count % 2u == 0u) {
+		return float32((milliseconds[middle - 1u] + milliseconds[middle]) * 0.5);
+	}
+	return float32(milliseconds[middle]);
+}
+
+static void WriteCampaignSummary(FILE *file, const uint64 *values, uint32 count) {
+	if (file == nullptr || count == 0u) {
+		return;
+	}
+	float64 sum = 0.0;
+	uint64 minimum = ~uint64(0u);
+	uint64 maximum = 0u;
+	for (uint32 i = 0u; i < count; ++i) {
+		const float64 milliseconds = float64(values[i]) / 1000000.0;
+		sum += milliseconds;
+		if (values[i] < minimum) {
+			minimum = values[i];
+		}
+		if (values[i] > maximum) {
+			maximum = values[i];
+		}
+	}
+	const float64 mean = sum / float64(count);
+	float64 squareSum = 0.0;
+	for (uint32 i = 0u; i < count; ++i) {
+		const float64 milliseconds = float64(values[i]) / 1000000.0;
+		const float64 difference = milliseconds - mean;
+		squareSum += difference * difference;
+	}
+	const float64 standardDeviation = std::sqrt(squareSum / float64(count));
+	std::fprintf(file,
+				 "SUMMARY,,,,%u,,%.3f,%.3f,%.3f,%.3f,%.3f\n",
+				 count,
+				 mean,
+				 MedianFrameMilliseconds(values, count),
+				 float64(minimum) / 1000000.0,
+				 float64(maximum) / 1000000.0,
+				 standardDeviation);
+}
 
 NkCamera3D MakeCamera(const xr::NkXrView &view) {
 	NkCamera3DData data;
@@ -100,11 +165,11 @@ void SubmitDiagnosticHead(NkRender3D *render3D, NkMeshSystem *meshes, const xr::
 } // namespace
 
 int nkmain(const NkEntryState &) {
-	const uint32 width = 1280u;
-	const uint32 height = 720u;
+	const uint32 width = 1920u;
+	const uint32 height = 1080u;
 
 	NkWindowConfig windowConfig;
-	windowConfig.title = "VR-03 — simulateur stéréo (souris = tête, Échap = quitter)";
+	windowConfig.title = "VR-03 — simulateur stéréo (pose fixe, Échap = quitter)";
 	windowConfig.width = width;
 	windowConfig.height = height;
 	windowConfig.centered = true;
@@ -118,6 +183,16 @@ int nkmain(const NkEntryState &) {
 	xr::NkXrSessionDesc sessionDesc;
 	sessionDesc.window = &window;
 	sessionDesc.simulator.eyeHeightMeters = 1.70f;
+	sessionDesc.simulator.moveSpeed = 0.f;
+	xr::NkXrApplyEnvOverrides(sessionDesc);
+	// Vue depuis l'entrée, tournée vers la pièce et inclinée vers le sol.
+	// Le pitch négatif est vérifié dans NKXR/Sim; NK_XR_SIM_POSE garde priorité.
+	if (!sessionDesc.simulator.poseFixed) {
+		sessionDesc.simulator.poseFixed = true;
+		sessionDesc.simulator.yawDegrees = -28.f;
+		sessionDesc.simulator.pitchDegrees = -16.f;
+		sessionDesc.simulator.position = { -0.95f, 1.70f, 1.10f };
+	}
 	xr::NkXrSession *session = xr::NkXrSession::Create(sessionDesc);
 	if (session == nullptr) {
 		logger.Error("[VR03] Impossible de créer la session NKXR simulée.");
@@ -232,29 +307,195 @@ int nkmain(const NkEntryState &) {
 	bool running = true;
 	bool sessionRunning = false;
 	bool headDiagnosticMode = false;
+	const char *initialHeadDiagnostic = std::getenv("VR03_INITIAL_HEAD_DIAGNOSTIC");
+	if (initialHeadDiagnostic != nullptr && initialHeadDiagnostic[0] != '\0') {
+		headDiagnosticMode = true;
+	}
+	bool vignetteEnabled = true;
+	bool captureRequested = false;
+	const char *captureName = "vue_generale";
+	uint32 renderedFrameCounter = 0u;
+	uint32 autoCaptureFrame = 0u;
+	uint32 autoExitFrame = 0u;
+	const char *autoCaptureFrameText = std::getenv("VR03_AUTO_CAPTURE_FRAME");
+	const char *autoExitFrameText = std::getenv("VR03_AUTO_EXIT_FRAME");
+	const char *autoCaptureNameText = std::getenv("VR03_AUTO_CAPTURE_NAME");
+	if (autoCaptureFrameText != nullptr) {
+		autoCaptureFrame = uint32(std::max(1, std::atoi(autoCaptureFrameText)));
+	}
+	if (autoExitFrameText != nullptr) {
+		autoExitFrame = uint32(std::max(1, std::atoi(autoExitFrameText)));
+	}
+	if (autoCaptureNameText != nullptr && autoCaptureNameText[0] != '\0') {
+		captureName = autoCaptureNameText;
+	}
 	uint32 warmupFrames = 60u;
 	uint32 measuredFrames = 0u;
 	uint64 totalRenderNanoseconds = 0u;
 	uint64 minRenderNanoseconds = ~uint64(0u);
 	uint64 maxRenderNanoseconds = 0u;
+	const char *campaignMember = std::getenv("VR03_CAMPAIGN_MEMBER");
+	const char *campaignId = std::getenv("VR03_CAMPAIGN_ID");
+	bool campaignActive = campaignMember != nullptr && campaignId != nullptr;
+	const uint32 campaignTarget = 1500u;
+	uint32 campaignFrames = 0u;
+	uint64 campaignFrameNanoseconds[campaignTarget] = {};
 	auto closeCallback = NkEvents().AddEventCallbackGuard<NkWindowCloseEvent>(
 		[&running](NkWindowCloseEvent *) { running = false; });
+
+	chambre::RoomObject objects[chambre::kRoomObjectCount];
+	NkMeshSystem *roomMeshSystems[chambre::kRoomObjectMeshViews] = {
+		eyeRenderers[0]->GetMeshSystem(), eyeRenderers[1]->GetMeshSystem()
+	};
+	if (!chambre::InitializeRoomObjects(roomMeshSystems, objects)) {
+		logger.Error("[VR03] Impossible d'initialiser les objets de la chambre.");
+		destroyResources();
+		return 6;
+	}
+	chambre::VRInteractionState interaction;
+	chambre::InitializeVRInteraction(interaction);
+	chambre::ComfortLocomotionState comfort;
+	chambre::InitializeComfortLocomotion(comfort);
+	NkVec3f lastHeadPosition = { 0.f, 1.70f, 1.25f };
+
+	xr::NkXrActionSet actions;
+	const xr::NkXrActionHandle selectAction =
+		actions.CreateAction({ "selectionner", xr::NkXrActionType::NK_XR_ACTION_BOOL,
+							   xr::NkXrActionUsage::NK_XR_USAGE_SELECT });
+	const xr::NkXrActionHandle grabAction =
+		actions.CreateAction({ "attraper", xr::NkXrActionType::NK_XR_ACTION_BOOL,
+							   xr::NkXrActionUsage::NK_XR_USAGE_GRAB });
+	const xr::NkXrActionHandle moveAction =
+		actions.CreateAction({ "deplacer-monde", xr::NkXrActionType::NK_XR_ACTION_VEC2,
+							   xr::NkXrActionUsage::NK_XR_USAGE_MOVE_RIGHT });
+	const xr::NkXrActionHandle menuAction =
+		actions.CreateAction({ "menu-confort", xr::NkXrActionType::NK_XR_ACTION_BOOL,
+							   xr::NkXrActionUsage::NK_XR_USAGE_MENU });
+	if (!session->AttachActionSet(actions)) {
+		logger.Error("[VR03] Impossible d'attacher les actions XR.");
+	}
 	auto keyCallback = NkEvents().AddEventCallbackGuard<NkKeyPressEvent>(
-		[&session, &headDiagnosticMode](NkKeyPressEvent *event) {
+		[&session, &headDiagnosticMode, &comfort, &vignetteEnabled,
+		 &interaction, &objects, &lastHeadPosition,
+		 &captureRequested, &captureName](NkKeyPressEvent *event) {
 			if (event->GetKey() == NkKey::NK_ESCAPE) {
 				session->RequestExit();
 			} else if (event->GetKey() == NkKey::NK_H) {
 				headDiagnosticMode = !headDiagnosticMode;
 				logger.Infof("[VR03] Vue active : %s.\n",
 							 headDiagnosticMode ? "tête et yeux de diagnostic" : "pièce vide S1");
+			} else if (event->GetKey() == NkKey::NK_T) {
+				chambre::ApplyTeleport(comfort, lastHeadPosition, objects);
+			} else if (event->GetKey() == NkKey::NK_Q) {
+				chambre::ApplySnapTurn(comfort, -30.f, lastHeadPosition);
+			} else if (event->GetKey() == NkKey::NK_E) {
+				chambre::ApplySnapTurn(comfort, 30.f, lastHeadPosition);
+			} else if (event->GetKey() == NkKey::NK_G) {
+				chambre::GrabSelected(interaction, objects);
+			} else if (event->GetKey() == NkKey::NK_D) {
+				chambre::PlacementResult result = chambre::TryDrop(interaction, objects);
+				logger.Infof("[VR03] Depot : %s.\n", result.reason);
+			} else if (event->GetKey() == NkKey::NK_TAB) {
+				vignetteEnabled = !vignetteEnabled;
+				logger.Infof("[VR03] Vignette de confort : %s.\n",
+							 vignetteEnabled ? "active" : "inactive");
+			} else if (event->GetKey() == NkKey::NK_R) {
+				chambre::ResetComfortView(comfort);
+			} else if (event->GetKey() == NkKey::NK_F1) {
+				chambre::ResetComfortView(comfort);
+				captureRequested = true;
+				captureName = "vue_generale";
+			} else if (event->GetKey() == NkKey::NK_F2) {
+				captureRequested = true;
+				captureName = "vue_entree";
+			} else if (event->GetKey() == NkKey::NK_F3) {
+				captureRequested = true;
+				captureName = "vue_fond";
+			} else if (event->GetKey() == NkKey::NK_F4) {
+				captureRequested = true;
+				captureName = "mur_gauche";
+			} else if (event->GetKey() == NkKey::NK_F5) {
+				captureRequested = true;
+				captureName = "mur_droit";
+			} else if (event->GetKey() == NkKey::NK_F6) {
+				captureRequested = true;
+				captureName = "fenetres";
+			} else if (event->GetKey() == NkKey::NK_F7) {
+				captureRequested = true;
+				captureName = "meubles";
+			} else if (event->GetKey() == NkKey::NK_F8) {
+				captureRequested = true;
+				captureName = "plafond_eclairage";
+			} else if (event->GetKey() == NkKey::NK_F9) {
+				captureRequested = true;
+				captureName = "selection_objet";
+			} else if (event->GetKey() == NkKey::NK_F10) {
+				captureRequested = true;
+				captureName = "objet_saisi";
+			} else if (event->GetKey() == NkKey::NK_F11) {
+				captureRequested = true;
+				captureName = "vignette_confort";
+			} else if (event->GetKey() == NkKey::NK_F12) {
+				captureRequested = true;
+				captureName = "teleportation_rotation";
+			} else if (event->GetKey() == NkKey::NK_F13) {
+				captureRequested = true;
+				captureName = "vue_lit";
+			} else if (event->GetKey() == NkKey::NK_F14) {
+				captureRequested = true;
+				captureName = "vue_sous_lit";
+			} else if (event->GetKey() == NkKey::NK_F15) {
+				captureRequested = true;
+				captureName = "vue_armoires";
+			} else if (event->GetKey() == NkKey::NK_F16) {
+				captureRequested = true;
+				captureName = "vue_bureau_chaise";
+			} else if (event->GetKey() == NkKey::NK_F17) {
+				captureRequested = true;
+				captureName = "vue_coins";
+			} else if (event->GetKey() == NkKey::NK_F18) {
+				captureRequested = true;
+				captureName = "vue_plafond";
+			} else if (event->GetKey() >= NkKey::NK_NUM1 &&
+					   event->GetKey() <= NkKey::NK_NUM8) {
+				const uint32 index = uint32(event->GetKey()) - uint32(NkKey::NK_NUM1);
+				if (objects[index].movable) {
+					interaction.selectedObject = int32(index);
+					interaction.hasSelection = true;
+					logger.Infof("[VR03] Objet selectionne par numero : %s.\n",
+								 objects[index].name);
+				} else {
+					interaction.selectedObject = -1;
+					interaction.hasSelection = false;
+					logger.Warnf("[VR03] Selection refusee : %s est un meuble fixe.\n",
+								 objects[index].name);
+				}
 			}
 		});
 	window.ShowMouse(false);
 	window.ClipMouseToClient(true);
 
+	FILE *campaignCsv = nullptr;
+	char campaignCsvPath[256] = {};
+	if (campaignActive) {
+		std::snprintf(campaignCsvPath, sizeof(campaignCsvPath),
+					  "mesures/%s.csv", campaignId);
+		campaignCsv = std::fopen(campaignCsvPath, "w");
+		if (campaignCsv != nullptr) {
+			std::fprintf(campaignCsv,
+						 "record_type,member_id,member_name,operator,frame_index,frame_ms,mean_ms,median_ms,min_ms,max_ms,std_ms\n");
+		} else {
+			logger.Errorf("[VR03] Impossible d'ouvrir le CSV de campagne : %s.\n", campaignCsvPath);
+		}
+	}
+
 	xr::NkXrSpace stage(xr::NkXrSpaceType::NK_XR_SPACE_STAGE);
 	while (running && window.IsOpen()) {
 		NkEvents().PollEvents();
+		if (autoCaptureFrame > 0u &&
+			renderedFrameCounter + 1u == autoCaptureFrame) {
+			captureRequested = true;
+		}
 		xr::NkXrEvent event;
 		while (session->PollEvent(event)) {
 			if (event.type != xr::NkXrEventType::NK_XR_EVENT_STATE_CHANGED) {
@@ -291,6 +532,49 @@ int nkmain(const NkEntryState &) {
 		}
 		xr::NkXrView views[xr::NK_XR_EYE_COUNT];
 		const bool haveViews = session->LocateViews(stage, frame.predictedDisplayTime, views);
+		if (haveViews) {
+			lastHeadPosition = (views[0].position + views[1].position) * 0.5f;
+		}
+		float32 frameDeltaSeconds = frame.predictedDisplayPeriod > 0u
+			? float32(float64(frame.predictedDisplayPeriod) * 1e-9)
+			: 1.f / 72.f;
+		if (frameDeltaSeconds <= 0.f) {
+			frameDeltaSeconds = 1.f / 72.f;
+		}
+		if (frameDeltaSeconds > 0.25f) {
+			frameDeltaSeconds = 0.25f;
+		}
+		chambre::UpdateComfortLocomotion(comfort, frameDeltaSeconds);
+		if (session->SyncActions()) {
+			xr::NkXrActionStateBool selectState;
+			xr::NkXrActionStateBool grabState;
+			xr::NkXrActionStateVec2 moveState;
+			if (session->GetActionStateBool(selectAction, selectState) &&
+				selectState.changed && selectState.current && haveViews) {
+				const NkVec3f headPosition = (views[0].position + views[1].position) * 0.5f;
+				const NkVec3f headForward = xr::NkXrForward(views[0].orientation);
+				chambre::SelectWithGaze(interaction, objects, headPosition, headForward);
+			}
+			if (session->GetActionStateBool(grabAction, grabState)) {
+				if (grabState.changed && grabState.current) {
+					chambre::GrabSelected(interaction, objects);
+				} else if (grabState.changed && !grabState.current && interaction.hasGrab) {
+					chambre::PlacementResult result = chambre::TryDrop(interaction, objects);
+					logger.Infof("[VR03] Depot : %s.\n", result.reason);
+				}
+			}
+			if (session->GetActionStateVec2(moveAction, moveState) && haveViews) {
+				const NkVec3f headForward = xr::NkXrForward(views[0].orientation);
+				const NkVec3f headRight = xr::NkXrRight(views[0].orientation);
+				if (!interaction.hasGrab) {
+					chambre::ApplyContinuousMove(comfort, moveState.current,
+												 frameDeltaSeconds, headForward, headRight,
+												 lastHeadPosition, objects);
+				}
+				chambre::MoveGrabbed(interaction, objects, moveState.current,
+									 frameDeltaSeconds, headForward, headRight);
+			}
+		}
 		bool rendered = false;
 		uint64 renderStartNanoseconds = 0u;
 		if (frame.shouldRender && !haveViews) {
@@ -328,20 +612,23 @@ int nkmain(const NkEntryState &) {
 				render3D->ResetFrame();
 				NkSceneContext scene;
 				scene.camera = MakeCamera(views[eye]);
-				scene.ambientIntensity = 0.65f;
+				render3D->SetIBLStrength(0.85f);
 				NkLightDesc ceilingLight;
 				ceilingLight.type = NkLightType::NK_DIRECTIONAL;
 				ceilingLight.direction = { -0.25f, -1.f, -0.35f };
 				ceilingLight.color = { 1.f, 0.93f, 0.88f };
-				ceilingLight.intensity = 0.8f;
+				ceilingLight.intensity = 1.0f;
 				ceilingLight.castShadow = false;
 				scene.lights.PushBack(ceilingLight);
 				render3D->BeginScene(scene);
-				render3D->SetViewMode(1);
+				render3D->SetViewMode(0);
 				if (headDiagnosticMode) {
 					SubmitDiagnosticHead(render3D, eyeRenderer->GetMeshSystem(), headView);
 				} else {
-					chambre::SubmitEmptyRoom(render3D, eyeRenderer->GetMeshSystem());
+					const NkMat4f worldTransform = chambre::BuildWorldTransform(comfort);
+					chambre::SubmitEmptyRoomAt(render3D, eyeRenderer->GetMeshSystem(), worldTransform);
+					chambre::SubmitRoomObjects(render3D, eyeRenderer->GetMeshSystem(),
+											   objects, worldTransform, eye);
 				}
 				if (eyeRenderer->GetRenderGraph() == nullptr) {
 					logger.Errorf("[VR03] Graphe de rendu absent pour l'œil %u.\n", eye);
@@ -349,12 +636,33 @@ int nkmain(const NkEntryState &) {
 				} else {
 					eyeRenderer->GetRenderGraph()->Execute(commandBuffer);
 				}
+				if (captureRequested) {
+					char capturePath[256];
+					const char *captureDir = std::getenv("VR03_CAPTURE_DIR");
+					if (captureDir != nullptr && captureDir[0] != '\0') {
+						std::snprintf(capturePath, sizeof(capturePath),
+									  "%s/%s_%s.png", captureDir, captureName,
+									  eye == 0u ? "gauche" : "droite");
+					} else {
+						std::snprintf(capturePath, sizeof(capturePath),
+									  "../Coder_pour_la_vr_ar_xr_projet/docs/images/captures_s2/%s_%s.png",
+									  captureName,
+									  eye == 0u ? "gauche" : "droite");
+					}
+					device->WaitIdle();
+					if (eyeTargets[eye]->Capture(capturePath)) {
+						logger.Infof("[VR03] Capture réelle demandée : %s.\n", capturePath);
+					} else {
+						logger.Errorf("[VR03] Capture réelle impossible : %s.\n", capturePath);
+					}
+				}
 				if (!eyeSwapchains[eye]->ReleaseImage()) {
 					logger.Errorf("[VR03] Libération de l'image de l'œil %u impossible.\n", eye);
 					eyesReady = false;
 				}
 			}
 
+			captureRequested = false;
 			if (eyesReady) {
 				NkOverlayRenderer *overlay = compositor->GetOverlay();
 				NkRender2D *render2D = compositor->GetRender2D();
@@ -370,10 +678,31 @@ int nkmain(const NkEntryState &) {
 										  float32(height) });
 					overlay->DrawText({ 12.f, 20.f }, "VR-03 — deux vues XR simulées (gauche / droite)");
 					overlay->DrawText({ 12.f, 40.f },
-									  "Souris = orientation | ZQSD/WASD = déplacement | H = basculer la vue | Échap = quitter");
+									  "Pose initiale a l'entree | IJKL = deplacement monde | T = teleport | Q/E = ±30°");
 					overlay->DrawText({ 12.f, 60.f },
-									  headDiagnosticMode ? "Mode tête et yeux de diagnostic"
-														 : "Pièce vide S1; mobilier en attente");
+									  headDiagnosticMode ? "Mode tete et yeux de diagnostic"
+														 : "5 OBJ importes depuis assets/objects, meshes stereo independants");
+					overlay->DrawText({ 12.f, 80.f },
+									  "1-3 fixes | 4-8 manipulables | clic droit = saisir | clic gauche = viser");
+					overlay->DrawText({ 12.f, 100.f },
+									  "IPD simulateur = %.3f m (NK_XR_SIM_IPD au lancement)",
+									  session->GetSystemInfo().ipdMeters);
+					if (vignetteEnabled) {
+						const float32 border = 18.f + comfort.vignetteStrength * 110.f;
+						render2D->FillRect({ 0.f, 0.f, float32(width), border },
+										   { 0.f, 0.f, 0.f, comfort.vignetteStrength });
+						render2D->FillRect({ 0.f, float32(height) - border, float32(width), border },
+										   { 0.f, 0.f, 0.f, comfort.vignetteStrength });
+						render2D->FillRect({ 0.f, 0.f, border, float32(height) },
+										   { 0.f, 0.f, 0.f, comfort.vignetteStrength });
+						render2D->FillRect({ float32(width) - border, 0.f, border, float32(height) },
+										   { 0.f, 0.f, 0.f, comfort.vignetteStrength });
+					}
+					if (comfort.fadeRemainingSeconds > 0.f) {
+						const float32 amount = comfort.fadeRemainingSeconds / 0.18f;
+						render2D->FillRect({ 0.f, 0.f, float32(width), float32(height) },
+										   { 0.f, 0.f, 0.f, amount > 1.f ? 1.f : amount });
+					}
 					overlay->EndOverlay();
 				}
 			}
@@ -405,11 +734,32 @@ int nkmain(const NkEntryState &) {
 			running = false;
 		}
 		if (rendered) {
+			++renderedFrameCounter;
+			if (autoExitFrame > 0u && renderedFrameCounter >= autoExitFrame) {
+				session->RequestExit();
+			}
 			const uint64 renderNanoseconds = NkChrono::Now().nanoseconds - renderStartNanoseconds;
 			if (warmupFrames > 0u) {
 				--warmupFrames;
 			} else {
 				totalRenderNanoseconds += renderNanoseconds;
+				if (campaignActive && campaignFrames < campaignTarget) {
+					campaignFrameNanoseconds[campaignFrames] = renderNanoseconds;
+					if (campaignCsv != nullptr) {
+						std::fprintf(campaignCsv,
+									 "FRAME,%s,%s,not-personally-confirmed,%u,%.3f,,,,,\n",
+									 campaignId,
+									 campaignMember,
+									 campaignFrames + 1u,
+									 float64(renderNanoseconds) / 1000000.0);
+					}
+					++campaignFrames;
+					if (campaignFrames == campaignTarget) {
+						logger.Infof("[VR03] Campagne automatisée %s terminée : %u images.\n",
+									 campaignId, campaignFrames);
+						running = false;
+					}
+				}
 				if (renderNanoseconds < minRenderNanoseconds) {
 					minRenderNanoseconds = renderNanoseconds;
 				}
@@ -431,6 +781,17 @@ int nkmain(const NkEntryState &) {
 				}
 			}
 		}
+	}
+
+	if (campaignCsv != nullptr) {
+		if (campaignFrames > 0u) {
+			WriteCampaignSummary(campaignCsv,
+								 campaignFrameNanoseconds,
+								 campaignFrames);
+		}
+		std::fclose(campaignCsv);
+		campaignCsv = nullptr;
+		logger.Infof("[VR03] CSV de campagne enregistré : %s.\n", campaignCsvPath);
 	}
 
 	if (sessionRunning) {

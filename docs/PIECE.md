@@ -134,3 +134,23 @@ simulateur OpenGL; les captures de diagnostic et la méthode de validation sont
 décrites dans [`SCENE.md`](SCENE.md). La tête géométrique avec deux yeux et
 pupilles apparaît uniquement dans une capture de test et n'est pas ajoutée à
 la scène S1.
+
+## Jalon 2 — objets intégrés
+
+Cinq OBJ composés sont effectivement importés et utilisés pour le rendu
+stéréo : `desk.obj`, `chair.obj`, `suitcase.obj`, `lamp.obj` et `test_prop.obj`.
+Le dernier est une boîte-test créée pour démontrer les interactions du jalon;
+ce n'est ni un objet mesuré ni un élément présenté comme appartenant à la
+chambre réelle. Ces cinq objets sont manipulables dans le code. Les dimensions
+du bureau, de la chaise, de la valise, de la lampe et de la boîte-test restent
+des estimations de démonstration; elles ne remplacent aucune mesure réelle.
+
+L'initialisation vérifie les chemins déployés, l'import dans chacun des deux
+mesh systems stéréo, les comptes de sommets/indices et le handle retourné afin
+de refuser le cube de secours du moteur. Les OBJ n'incluent pas de matériaux
+ou textures. Le lit et les deux armoires restent fixes et sont dessinés en
+volumes procéduraux; les fichiers `bed.obj` et `wardrobe.obj` restent
+inutilisés et ne sont pas comptés parmi les cinq.
+
+Une règle graduée d'un mètre est ajoutée au sol de la scène. Elle contient dix
+segments de 10 cm et sert au contrôle visuel de l'échelle 1:1.
