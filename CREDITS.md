@@ -12,6 +12,10 @@ les images retouchées ne sont pas des originaux intacts. Les elements architect
 Les fichiers OBJ du jalon 2 sont des géométries simples créées pour le projet.
 Ils ne proviennent pas d'une bibliothèque externe.
 
+Le fichier `assets/audio/ambient_room.wav` est une ressource générée
+spécifiquement pour VR-03. Il s'agit d'un bruit ambiant discret synthétisé
+localement, sans musique ou échantillon externe.
+
 ## Assistance IA
 
 Nous avons utilisés ChatGPT pour retoucher les photographies en retirant

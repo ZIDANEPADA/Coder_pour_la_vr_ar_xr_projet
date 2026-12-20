@@ -3,6 +3,7 @@
 #include "NKRenderer/Core/NkRendererTypes.h"
 #include "NKRenderer/Mesh/NkMeshSystem.h"
 #include "NKRenderer/Tools/Render3D/NkRender3D.h"
+#include <algorithm>
 
 namespace {
 
@@ -29,6 +30,25 @@ constexpr float32 kWindowRightMargin = 0.209f;
 static_assert(kWindowLeftMargin + 2.f * kWindowWidth + kWindowGap + kWindowRightMargin > kLength - 0.00001f &&
 				  kWindowLeftMargin + 2.f * kWindowWidth + kWindowGap + kWindowRightMargin < kLength + 0.00001f,
 			  "Window measurements must span the 3.10 m wall.");
+
+constexpr uint32 kPanelLineCount = 11u;
+static const char *const kPanelLines[kPanelLineCount] = {
+	"BIENVENUE !",
+	"FUTURE CHAMBRE",
+	"OBJECTIF : anticipe",
+	"la place",
+	"de tes affaires",
+	"COMMENT VISITER ?",
+	"Deplace-toi",
+	"Choisis un objet",
+	"Saisis-le",
+	"Deplace et pose-le",
+	"Explore le mobilier"
+};
+static const float32 kPanelLineY[kPanelLineCount] = {
+	2.11f, 2.005f, 1.90f, 1.795f, 1.69f, 1.585f,
+	1.48f, 1.375f, 1.27f, 1.165f, 1.06f
+};
 
 void SubmitBox(NkRender3D *renderer, NkMeshSystem *meshes, NkVec3f min, NkVec3f max, NkVec3f tint) {
 	NkDrawCall3D draw;
@@ -98,6 +118,132 @@ void SubmitMeterRuler(NkRender3D *renderer, NkMeshSystem *meshes,
 				{ -0.50f, 0.018f, 1.355f },
 				{ 0.50f, 0.025f, 1.380f },
 				dark);
+}
+
+uint8 GlyphRow(char character, uint32 row) {
+	if (character >= 'a' && character <= 'z') {
+		character = char(character - ('a' - 'A'));
+	}
+	static const uint8 glyphs[26][7] = {
+		{ 0x06, 0x09, 0x09, 0x0F, 0x09, 0x09, 0x09 }, // A
+		{ 0x0E, 0x09, 0x0E, 0x09, 0x09, 0x09, 0x0E }, // B
+		{ 0x07, 0x08, 0x08, 0x08, 0x08, 0x08, 0x07 }, // C
+		{ 0x0E, 0x09, 0x09, 0x09, 0x09, 0x09, 0x0E }, // D
+		{ 0x0F, 0x08, 0x0E, 0x08, 0x08, 0x08, 0x0F }, // E
+		{ 0x0F, 0x08, 0x0E, 0x08, 0x08, 0x08, 0x08 }, // F
+		{ 0x07, 0x08, 0x08, 0x0B, 0x09, 0x09, 0x07 }, // G
+		{ 0x09, 0x09, 0x09, 0x0F, 0x09, 0x09, 0x09 }, // H
+		{ 0x0F, 0x02, 0x02, 0x02, 0x02, 0x02, 0x0F }, // I
+		{ 0x03, 0x01, 0x01, 0x01, 0x09, 0x09, 0x06 }, // J
+		{ 0x09, 0x0A, 0x0C, 0x0C, 0x0C, 0x0A, 0x09 }, // K
+		{ 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x0F }, // L
+		{ 0x09, 0x0F, 0x0F, 0x09, 0x09, 0x09, 0x09 }, // M
+		{ 0x09, 0x0D, 0x0D, 0x0B, 0x09, 0x09, 0x09 }, // N
+		{ 0x06, 0x09, 0x09, 0x09, 0x09, 0x09, 0x06 }, // O
+		{ 0x0E, 0x09, 0x09, 0x0E, 0x08, 0x08, 0x08 }, // P
+		{ 0x06, 0x09, 0x09, 0x09, 0x0B, 0x0A, 0x05 }, // Q
+		{ 0x0E, 0x09, 0x09, 0x0E, 0x0C, 0x0A, 0x09 }, // R
+		{ 0x07, 0x08, 0x08, 0x06, 0x01, 0x01, 0x0E }, // S
+		{ 0x0F, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02 }, // T
+		{ 0x09, 0x09, 0x09, 0x09, 0x09, 0x09, 0x06 }, // U
+		{ 0x09, 0x09, 0x09, 0x09, 0x09, 0x06, 0x06 }, // V
+		{ 0x09, 0x09, 0x09, 0x09, 0x0F, 0x0F, 0x09 }, // W
+		{ 0x09, 0x09, 0x06, 0x06, 0x06, 0x09, 0x09 }, // X
+		{ 0x09, 0x09, 0x06, 0x02, 0x02, 0x02, 0x02 }, // Y
+		{ 0x0F, 0x01, 0x02, 0x04, 0x08, 0x08, 0x0F }  // Z
+	};
+	if (row >= 7u) {
+		return 0u;
+	}
+	if (character >= 'A' && character <= 'Z') {
+		return glyphs[uint32(character - 'A')][row];
+	}
+	switch (character) {
+	case '!': {
+		static const uint8 rows[] = { 0x02, 0x02, 0x02, 0x02, 0x02, 0x00, 0x02 };
+		return rows[row];
+	}
+	case '?': {
+		static const uint8 rows[] = { 0x06, 0x09, 0x01, 0x02, 0x04, 0x00, 0x04 };
+		return rows[row];
+	}
+	case '-':
+		return row == 3u ? 0x0Fu : 0u;
+	case ':':
+		return row == 2u || row == 5u ? 0x02u : 0u;
+	default:
+		return 0u;
+	}
+}
+
+NkMeshHandle CreateBitmapText(NkMeshSystem *meshes, const char *text,
+							  float32 cellSize, float32 &textWidth, float32 &textHeight) {
+	uint32 characterCount = 0u;
+	for (const char *character = text; *character != '\0'; ++character) {
+		++characterCount;
+	}
+	if (characterCount == 0u) {
+		return NkMeshHandle::Null();
+	}
+
+	textWidth = float32(characterCount * 5u - 1u) * cellSize;
+	textHeight = 7.f * cellSize;
+	NkVector<nkentseu::renderer::NkVertex3D> vertices;
+	NkVector<uint32> indices;
+	for (uint32 characterIndex = 0u; characterIndex < characterCount; ++characterIndex) {
+		const char character = text[characterIndex];
+		for (uint32 row = 0u; row < 7u; ++row) {
+			const uint8 bits = GlyphRow(character, row);
+			for (uint32 column = 0u; column < 4u; ++column) {
+				if ((bits & (1u << (3u - column))) == 0u) {
+					continue;
+				}
+				const float32 x0 = float32(characterIndex * 5u + column) * cellSize;
+				const float32 y0 = float32(6u - row) * cellSize;
+				const float32 x1 = x0 + cellSize * 0.88f;
+				const float32 y1 = y0 + cellSize * 0.88f;
+				const uint32 first = uint32(vertices.Size());
+				const NkVec3f normal{ 0.f, 0.f, 1.f };
+				const NkVec3f tangent{ 1.f, 0.f, 0.f };
+				vertices.PushBack({ { x0, y0, 0.f }, normal, tangent, {}, {}, 0xFFFFFFFFu });
+				vertices.PushBack({ { x1, y0, 0.f }, normal, tangent, {}, {}, 0xFFFFFFFFu });
+				vertices.PushBack({ { x1, y1, 0.f }, normal, tangent, {}, {}, 0xFFFFFFFFu });
+				vertices.PushBack({ { x0, y1, 0.f }, normal, tangent, {}, {}, 0xFFFFFFFFu });
+				indices.PushBack(first);
+				indices.PushBack(first + 1u);
+				indices.PushBack(first + 2u);
+				indices.PushBack(first);
+				indices.PushBack(first + 2u);
+				indices.PushBack(first + 3u);
+			}
+		}
+	}
+	if (vertices.Empty()) {
+		return NkMeshHandle::Null();
+	}
+	const NkMeshDesc desc = NkMeshDesc::Simple(
+		nkentseu::renderer::NkVertexLayout::Default3D(),
+		vertices.Data(), uint32(vertices.Size()), indices.Data(), uint32(indices.Size()));
+	return meshes->Create(desc);
+}
+
+NkAABB TransformBounds(const NkMat4f &transform, const NkAABB &localBounds) {
+	const NkVec3f first = transform.TransformPoint(localBounds.min);
+	NkAABB bounds = { first, first };
+	for (uint32 corner = 1u; corner < 8u; ++corner) {
+		const NkVec3f point = transform.TransformPoint({
+			(corner & 1u) != 0u ? localBounds.max.x : localBounds.min.x,
+			(corner & 2u) != 0u ? localBounds.max.y : localBounds.min.y,
+			(corner & 4u) != 0u ? localBounds.max.z : localBounds.min.z
+		});
+		bounds.min.x = std::min(bounds.min.x, point.x);
+		bounds.min.y = std::min(bounds.min.y, point.y);
+		bounds.min.z = std::min(bounds.min.z, point.z);
+		bounds.max.x = std::max(bounds.max.x, point.x);
+		bounds.max.y = std::max(bounds.max.y, point.y);
+		bounds.max.z = std::max(bounds.max.z, point.z);
+	}
+	return bounds;
 }
 
 } // namespace
@@ -242,6 +388,76 @@ void SubmitEmptyRoomAt(NkRender3D *renderer, NkMeshSystem *meshes,
 	SubmitMeterRuler(renderer, meshes, worldTransform);
 
 	// Right-wall wardrobe and bed remain excluded from the S1 empty-room scene.
+}
+
+bool InitializeRoomInformationPanel(NkMeshSystem *meshes,
+									RoomInformationPanel &panel) {
+	if (meshes == nullptr) {
+		return false;
+	}
+	bool initialized = true;
+	for (uint32 i = 0u; i < kPanelLineCount; ++i) {
+		uint32 characterCount = 0u;
+		for (const char *character = kPanelLines[i]; *character != '\0'; ++character) {
+			++characterCount;
+		}
+		const float32 cellSize = std::min(
+			i == 0u ? 0.011f : 0.010f,
+			0.64f / float32(characterCount * 5u - 1u));
+		float32 textWidth = 0.f;
+		float32 textHeight = 0.f;
+		panel.lines[i] = CreateBitmapText(meshes, kPanelLines[i], cellSize, textWidth, textHeight);
+		initialized = initialized && panel.lines[i].IsValid();
+	}
+	return initialized;
+}
+
+void SubmitRoomInformationPanel(NkRender3D *renderer, NkMeshSystem *meshes,
+								const RoomInformationPanel &panel,
+								const NkMat4f &worldTransform) {
+	if (renderer == nullptr || meshes == nullptr) {
+		return;
+	}
+
+	const NkVec3f panelDark{ 0.08f, 0.11f, 0.16f };
+	const NkVec3f panelWhite{ 0.96f, 0.96f, 0.91f };
+	const float32 panelFrontZ = -1.420f;
+	SubmitBoxAt(renderer, meshes, worldTransform,
+				{ -0.31f, 1.05f, panelFrontZ - 0.020f },
+				{ 0.41f, 2.20f, panelFrontZ },
+				panelDark);
+
+	for (uint32 i = 0u; i < kPanelLineCount; ++i) {
+		if (!panel.lines[i].IsValid()) {
+			continue;
+		}
+		NkDrawCall3D draw;
+		draw.mesh = panel.lines[i];
+		uint32 characterCount = 0u;
+		for (const char *character = kPanelLines[i]; *character != '\0'; ++character) {
+			++characterCount;
+		}
+		const float32 cellSize = std::min(
+			i == 0u ? 0.011f : 0.010f,
+			0.64f / float32(characterCount * 5u - 1u));
+		const float32 textWidth = float32(characterCount * 5u - 1u) * cellSize;
+		const float32 textHeight = 7.f * cellSize;
+		draw.transform = worldTransform * NkMat4f::TRS(
+			{ -0.31f + (0.72f - textWidth) * 0.5f, kPanelLineY[i], panelFrontZ + 0.008f },
+			NkQuatf::Identity(),
+			{ 1.f, 1.f, 1.f });
+		const NkAABB localBounds = {
+			{ 0.f, 0.f, -0.001f },
+			{ textWidth, textHeight, 0.001f }
+		};
+		draw.aabb = TransformBounds(draw.transform, localBounds);
+		draw.tint = panelWhite;
+		draw.metallic = 0.f;
+		draw.roughness = 0.70f;
+		draw.castShadow = false;
+		draw.receiveShadow = false;
+		renderer->Submit(draw);
+	}
 }
 
 } // namespace chambre

@@ -30,8 +30,9 @@ with project("VR03"):
 
     with filter("system:Windows && !options:windows-runtime=uwp && !system:XboxSeries && !system:XboxOne"):
         windowedapp()
-        usetoolchain("llvm-mingw")
+        usetoolchain("msys2-clang64")
         defines(["WIN32_LEAN_AND_MEAN", "_UNICODE", "UNICODE"])
+        ldflags(["-Wl,--allow-multiple-definition"])
         links([
             "user32", "gdi32", "opengl32", "dwmapi", "shell32", "advapi32",
             "d3d11", "d3d12", "dxgi", "dxguid", "d3dcompiler", "uuid", "ole32",

@@ -104,7 +104,7 @@ Ces valeurs ne sont pas modifiées ni inventées.
 - Cinq fichiers OBJ composés sont maintenant importés; les logs d'exécution
   doivent confirmer leur lecture pour les deux yeux et les comptes de
   géométrie. Une compilation seule ne valide pas ce chargement.
-- `VR03.jenga` utilise explicitement `llvm-mingw`, car `TC_WINDOWS` sélectionnait
+- `VR03.jenga` utilise explicitement `msys2-clang64`, car `TC_WINDOWS` sélectionnait
   le Clang MSYS2 ucrt64 lié à libstdc++, incompatible avec R3D/libc++.
 - Le postbuild déploie les cinq OBJ à côté du binaire. Les chemins d'exécution
   ne dépendent ainsi pas du répertoire courant.
@@ -138,3 +138,51 @@ Valeurs déclarées par le code courant (mètres), et non mesures runtime :
 Le lit et l'armoire droite se touchent selon les positions déclarées; les
 5 cm cumulés sont représentés avec 5 cm côté porte et 0 cm côté fenêtres.
 Cette répartition reste illustrative, pas une mesure confirmée.
+
+## Jalon 3 — panneau dans l'espace et son placé
+
+### Panneau d'information
+
+Le panneau est une surface 3D sombre sur le mur opposé à l'entrée, entre les
+deux fenêtres. Dimensions : 0,72 m en X (-0,31 à 0,41 m), 1,15 m en hauteur
+(Y = 1,05 à 2,20 m) et 0,020 m d'épaisseur en Z, avec sa face avant à
+Z = -1,420 m pour être nettement devant la face intérieure du mur. Il regarde
+vers l'entrée (+Z). Les lignes
+sont des meshes extrudés via
+`NkTextRenderer::ExtrudeText3D()` de R3D 1.1.0. Le texte utilise le renderer
+texte du compositeur pour créer les meshes des deux yeux, car les renderers
+des yeux désactivent le sous-système texte 2D. Le panneau se trouve dans l'axe
+de la pose initiale. La scène 3D applique la même transformation de confort à
+la surface et au texte afin que le panneau reste fixé à la chambre pendant
+déplacements et rotations. Le compositeur 2D garde uniquement son aide de
+commandes, sans dupliquer le message du panneau.
+
+### Ambiance sonore spatiale
+
+Une ressource WAV mono générée pour ce projet est déployée dans
+`assets/audio/ambient_room.wav`. Elle contient une ambiance discrète de pièce
+avec un souffle filtré et une composante basse. NKAudio la charge avec
+`AudioLoader::Load()`, la boucle via `VoiceParams::looping` et la place dans le
+monde à `(1,25, 1,65, -0,55)` m dans le repère local de la pièce.
+
+L'atténuation est inverse, avec une distance minimale de 0,75 m, une distance
+maximale de 4,50 m et un rolloff de 1,35. Le listener suit la pose moyenne des
+deux yeux, ainsi que son orientation. La voix utilise le panning directionnel
+standard de NKAudio. Le HRTF NKAudio est volontairement désactivé : son
+implémentation actuelle calcule l'azimut contre l'axe monde -Z sans tenir
+compte de l'orientation du listener, contrairement au calcul de panning
+standard. L'activer rendrait la direction sonore incorrecte lorsque la tête
+tourne. Le moteur audio est initialisé une seule fois au démarrage et arrêté
+avant de libérer le sample lors de la fermeture.
+
+### Avertissements de liaison Windows
+
+La chaîne MSYS2 clang64 permet de compiler le programme avec libc++, comme
+l'exige R3D 1.1.0. La liaison sans `--allow-multiple-definition` échoue
+néanmoins sur des définitions en double de `std::__1::bad_function_call`
+apportées par `NKGLSlang.lib` et `libc++.a`. L'option est conservée car le build
+sans elle échoue; elle fait choisir au linker l'une des définitions en conflit
+et ne corrige pas la provenance ou l'ABI des archives. Un démarrage court du
+simulateur a fonctionné, mais cela ne démontre pas l'innocuité générale de ce
+conflit : le kit/glslang doit être reconstruit avec une chaîne cohérente avant
+de retirer cette tolérance ou de considérer le risque résolu.

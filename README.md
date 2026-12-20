@@ -35,7 +35,7 @@ Les validations de compilation et les nouvelles captures sont consignées dans
 ## Compilation
 
 Le projet utilise le workspace Nkentseu local, Jenga 2.12.1 ou ultérieur et
-Clang 18/libc++ (toolchain `llvm-mingw`). Le kit R3D 1.1.0 est installé en
+Clang 18/libc++ (toolchain `msys2-clang64`). Le kit R3D 1.1.0 est installé en
 dehors du dépôt dans `Nkentseu/Kits/R3D`; le `Nkentseu.jenga` local charge
 ce kit une seule fois avant les projets qui l'utilisent. Dans
 `VR03.jenga`, `user3d()` remplace les anciennes dépendances Nkentseu
@@ -44,8 +44,8 @@ séparées. N'incluez pas les `.jenga` des modules Nkentseu dans le projet.
 Depuis le workspace Nkentseu :
 
 ```powershell
-jenga build --jenga-file Nkentseu.jenga --target VR03 --platform windows --config Debug --toolchain llvm-mingw
-jenga run --jenga-file Nkentseu.jenga --target VR03 --platform windows --config Debug --toolchain llvm-mingw
+jenga build --jenga-file Nkentseu.jenga --target VR03 --platform windows --config Debug --toolchain msys2-clang64
+jenga run --jenga-file Nkentseu.jenga --target VR03 --platform windows --config Debug --toolchain msys2-clang64
 ```
 
 Le kit R3D n'est pas copié dans ce dépôt. Il contient NKXR, NKRenderer, les
@@ -58,6 +58,32 @@ OpenGL; le kit fournit aussi ses ressources DirectX 12.
 ## Video de demonstration
 
 Lien a ajouter dans la release v1.0.
+
+## Jalon 3 — panneau et son spatial
+
+Le panneau d'information est intégré au mur du fond, entre les fenêtres, dans
+l'axe de la pose initiale. Ses caractères sont des quads 3D générés localement
+depuis une police bitmap 4x7, en blanc sur fond sombre; ce chemin évite le mesh
+texte de R3D 1.1.0, dont le générateur ne fournit pas d'indices de triangles.
+Les meshes du panneau sont créés séparément pour chaque oeil et suivent la
+transformation de la chambre pendant les déplacements. L'aide 2D du simulateur
+reste réservée aux commandes et à l'état de la session.
+
+Une ambiance en boucle est chargée depuis `assets/audio/ambient_room.wav`.
+La voix mono est placée à `(1,25, 1,65, -0,55)` m dans le repère local de la
+chambre. VR-03 calcule l'atténuation inverse (0,75–4,50 m, rolloff 1,35) et le
+panning selon l'orientation du listener, puis applique ces gains à la voix
+NKAudio. Ce calcul local évite le panner positionnel NKAudio actuel, dont la
+plage angulaire peut inverser un canal. Le HRTF reste désactivé : son azimut ne
+suit pas l'orientation du listener dans l'implémentation actuelle. La position
+de l'auditeur suit les deux yeux du simulateur. Le build copie les fichiers OBJ
+et le WAV dans le dossier `assets/` situé à côté de l'exécutable.
+
+La liaison Windows conserve actuellement `--allow-multiple-definition` :
+sans cette option, le linker rencontre des définitions `bad_function_call`
+dupliquées entre NKGLSlang et libc++. Le build et un démarrage court passent,
+mais l'incohérence de provenance des archives reste à résoudre au niveau du
+kit avant de considérer ces avertissements comme éliminés.
 
 ## Jalon 2 — scènes, objets et locomotion
 
@@ -72,13 +98,14 @@ restent fixes et procéduraux.
 
 Contrôles du simulateur :
 
-- Pose simulée fixe à l'entrée, `(-0,95, 1,70, 1,10) m`, yaw `-28°` et pitch
-  `-16°` vers le sol;
+- Pose simulée fixe à l'entrée, `(0,05, 1,70, 1,10) m`, yaw `0°` vers le mur
+  du panneau et pitch `-12°` vers le sol;
   `NK_XR_SIM_POSE` permet de choisir une autre pose avant le lancement
   (`yaw,pitch,x,y,z`, angles en degrés, position en mètres; pitch négatif vers
   le bas dans NKXR Simulator).
-- I/J/K/L : déplacement continu du monde dans le plan horizontal, limité par
-  les murs et les volumes AABB des objets.
+- Action XR `MOVE_RIGHT` : déplacement continu du monde dans le plan horizontal,
+  limité par les murs et les volumes AABB des objets. Aucun raccourci clavier
+  I/J/K/L n'est actuellement enregistré.
 - T : téléportation cyclique avec fondu noir court.
 - Q/E : rotation par paliers de 30°.
 - 1 à 3 : refusent la sélection des meubles fixes; 4 à 8 sélectionnent le
