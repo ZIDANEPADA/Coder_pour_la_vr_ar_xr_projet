@@ -68,6 +68,85 @@ pour vérifier le démarrage et conserver des mesures brutes.
 - Ces lots sont conservés comme preuve technique de stabilité, pas comme
   série personnelle de membre.
 
+## Jalon S4 — coût de la stéréo et optimisation (23 décembre 2026)
+
+Cette section conserve les résultats techniques automatisés du jalon S4.
+Ils ne sont pas présentés comme des observations personnelles.
+
+### Configuration
+
+- Machine : DELL, Windows 11, Intel i7-7820HQ, NVIDIA 940MX, 15,88 Go de RAM.
+- Application : `VR03.exe`, build Debug/Windows, backend OpenGL.
+- Pose fixe du simulateur : entrée de la chambre, yaw `0°`, pitch `-12°`,
+  position `(0,05, 1,70, 1,10) m`.
+- 60 frames de chauffe, puis campagnes enregistrées en CSV.
+- Valeur mesurée : temps CPU entre `BeginFrame()` du compositeur et
+  `EndFrame()`/soumission XR. Cette mesure ne donne pas le temps GPU ni un FPS GPU.
+- Les modes ont été séparés avec `VR03_RENDER_MODE=mono` ou `=stereo`.
+  Le mode mono rend une vue puis utilise cette image pour les deux entrées XR;
+  le mode stéréo conserve le chemin à deux yeux du projet.
+
+### Résultat du coût stéréo
+
+Les campagnes complètes ont été interrompues avant leur objectif de 1500
+frames sur plusieurs exécutions stéréo. Pour éviter une comparaison entre
+échantillons de tailles différentes, les premières 676 frames disponibles ont
+été utilisées pour chaque série comparable.
+
+| Série | Frames communes | Moyenne CPU |
+|---|---:|---:|
+| Mono, avant optimisation | 676 | 29,845 ms |
+| Stéréo, avant optimisation | 676 | 56,299 ms |
+
+Le coût stéréo observé sur cet échantillon est donc **26,454 ms par frame**
+(approximativement **88,6 % de plus** que le mode mono). Il s'agit d'une mesure
+CPU du chemin technique actuel, pas d'un coût théorique ni d'une mesure GPU.
+
+### Optimisation réalisée
+
+Une modification limitée a été appliquée : la matrice
+`chambre::BuildWorldTransform(comfort)` est désormais calculée une seule fois
+par frame avant la boucle des yeux, puis réutilisée pour les deux soumissions.
+Avant la modification, cette transformation pouvait être reconstruite pour
+chaque œil.
+
+Cette optimisation ne change ni les vues, ni les objets, ni les FOV, ni le
+comportement VR par défaut. Le mode de rendu mono reste réservé aux campagnes
+de mesure.
+
+### Comparaison avant/après
+
+| Configuration | Moyenne CPU sur 676 frames |
+|---|---:|
+| Mono avant optimisation | 29,845 ms |
+| Mono après optimisation | 29,815 ms |
+| Stéréo avant optimisation | 56,299 ms |
+| Stéréo après optimisation | 56,303 ms |
+
+Sur cet échantillon, l'optimisation donne environ **0,030 ms** de gain en
+mode mono et **aucun gain mesurable** en stéréo (différence de +0,004 ms).
+Le gain autour de zéro pour les deux yeux est considéré comme une absence
+d'effet vérifiable, pas comme une amélioration.
+
+### Fichiers techniques
+
+- `mesures/S4_BASELINE_MONO.csv`
+- `mesures/S4_BASELINE_STEREO_2.csv`
+- `mesures/S4_OPTIMIZED_MONO.csv`
+- `mesures/S4_OPTIMIZED_STEREO.csv`
+
+### Limites
+
+- Les exécutions stéréo ont été interrompues avant 1500 frames par l'arrêt du
+  simulateur dans cet environnement. Les seules séries stéréo disponibles sont
+  donc partielles.
+- Les campagnes ne donnent pas une mesure GPU stable, un FPS GPU ou une
+  fréquence d'affichage officielle du casque.
+- Les captures visuelles ne sont pas utilisées comme preuve de performance.
+- Une campagne supplémentaire plus longue doit être réalisée sur une même
+  machine active pendant toute la durée du test si l'utilisateur souhaite
+  renforcer la mesure.
+
 ## Fichiers de campagne brute
 
 Deux fichiers de campagne brute existent dans `mesures/` :
